@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUR FUTURE 진로 체험 시뮬레이터 ULTIMATE</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background-color: #0b0f19; color: #f3f4f6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .container { width: 100%; max-width: 840px; background: #111827; border: 2px solid #374151; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); overflow: hidden; display: flex; flex-direction: column; }
+        header { background: linear-gradient(90deg, #1e293b, #0f172a); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #334155; }
+        header h1 { font-size: 1.25rem; color: #38bdf8; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
+        .badge { background: #2563eb; color: white; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+        .content { padding: 24px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .lobby-desc { font-size: 0.95rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px; }
+        .categories { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .cat-btn { background: #1e293b; border: 1px solid #475569; color: #cbd5e1; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: background 0.15s, border-color 0.15s; }
+        .cat-btn.active, .cat-btn:hover { background: #3b82f6; border-color: #3b82f6; color: white; }
+        .job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; width: 100%; margin-top: 8px; }
+        .job-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; cursor: pointer; transition: transform 0.15s, border-color 0.15s; display: flex; flex-direction: column; gap: 8px; }
+        .job-card:hover { border-color: #38bdf8; transform: translateY(-2px); background: #263349; }
+        .job-card-header { display: flex; justify-content: space-between; align-items: center; }
+        .job-card h3 { font-size: 1.05rem; color: #f8fafc; }
+        .job-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #0f172a; color: #94a3b8; border: 1px solid #334155; }
+        .job-card p { font-size: 0.82rem; color: #94a3b8; line-height: 1.4; }
+        .status-bar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; font-size: 0.9rem; }
+        .scenario-box { background: #1e293b; border-left: 4px solid #38bdf8; border-radius: 8px; padding: 16px; font-size: 1rem; line-height: 1.6; color: #f1f5f9; }
+        .step-badge { display: inline-block; background: #0284c7; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+        .scenario-img-container { width: 100%; height: 200px; border-radius: 8px; overflow: hidden; margin-bottom: 14px; border: 1px solid #334155; position: relative; background: #0f172a; }
+        .scenario-img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+        .scenario-img-container img:hover { transform: scale(1.03); }
+        .feedback-toast { background: #1e293b; border: 1px solid #334155; color: #f1f5f9; padding: 14px; border-radius: 8px; font-size: 0.92rem; line-height: 1.5; display: none; }
+        .choices { display: flex; flex-direction: column; gap: 10px; }
+        .choice-btn { background: #1e293b; border: 1px solid #475569; color: #f8fafc; padding: 14px 16px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem; transition: background 0.15s, border-color 0.15s; line-height: 1.4; }
+        .choice-btn:hover:not(:disabled) { background: #334155; border-color: #38bdf8; }
+        .choice-btn:disabled { cursor: default; opacity: 0.7; }
+        .action-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+        .btn { background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: background 0.15s; font-size: 0.9rem; }
+        .btn:hover { background: #1d4ed8; }
+        .btn-secondary { background: #475569; }
+        .btn-secondary:hover { background: #334155; }
+        .view-section { display: none; }
+        .view-section.active { display: flex; flex-direction: column; gap: 20px; }
+        .report-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 18px; font-size: 0.9rem; line-height: 1.65; white-space: pre-wrap; color: #e2e8f0; max-height: 320px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 OUR FUTURE 진로 시뮬레이터</h1>
+            <div class="badge">16개 직업 · 실무 미션</div>
+        </header>
+
+        <div class="content">
+            <!-- 로비 화면 -->
+            <div id="lobby-screen" class="view-section active">
+                <p class="lobby-desc">
+                    직업을 선택해 현장의 돌발 미션을 해결하세요!
+                    완료 시 <b>생기부 세특 맞춤형 활동 리포트</b>가 자동 생성됩니다.
+                </p>
+
+                <div class="categories">
+                    <button class="cat-btn active" data-cat="all">전체 (16)</button>
+                    <button class="cat-btn" data-cat="edu">교육·재활·예술 (5)</button>
+                    <button class="cat-btn" data-cat="tech">이공·우주·의료 (6)</button>
+                    <button class="cat-btn" data-cat="law">법조·치안·금융 (5)</button>
+                </div>
+
+                <div class="job-grid">
+                    <div class="job-card" data-job="history" data-cat="edu">
+                        <div class="job-card-header"><h3>역사 선생님</h3><span class="job-tag">교육·재활·예술</span></div>
+                        <p>교실 속 돌발 상황 대처 및 학생 맞춤형 생활지도 미션</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 시뮬레이션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="police" data-cat="law">
+                        <div class="job-card-header"><h3>경찰관</h3><span class="job-tag">법조·치안·금융</span></div>
+                        <p>스마트 치안 순찰, 분실물·실종자 추적 및 교통 안전 관리</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="elem_teacher" data-cat="edu">
+                        <div class="job-card-header"><h3>초등학교 선생님</h3><span class="job-tag">교육·재활·예술</span></div>
+                        <p>기초 학력 지도, 또래 관계 중재 및 창의적 체험 활동 설계</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="dentist" data-cat="tech">
+                        <div class="job-card-header"><h3>치과의사</h3><span class="job-tag">이공·의료</span></div>
+                        <p>구강 질환 정밀 진단, 디지털 3D 보철 설계 및 예방 치의학 진료</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="judge" data-cat="law">
+                        <div class="job-card-header"><h3>판사</h3><span class="job-tag">법조·치안·금융</span></div>
+                        <p>법리 해석, 증거 능력 심사 및 공정한 판결문 작성</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="prosecutor" data-cat="law">
+                        <div class="job-card-header"><h3>검사</h3><span class="job-tag">법조·치안·금융</span></div>
+                        <p>공익의 대표자로서 객관적 증거 보완 수사 및 공소 유지</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="semicon" data-cat="tech">
+                        <div class="job-card-header"><h3>반도체 연구원</h3><span class="job-tag">이공·의료</span></div>
+                        <p>초미세 나노 공정 설계, 웨이퍼 수율 분석 및 차세대 칩 개발</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="nasa" data-cat="tech">
+                        <div class="job-card-header"><h3>NASA 연구원</h3><span class="job-tag">이공·의료</span></div>
+                        <p>심우주 탐사선 궤도 계산, 텔레메트리 신호 분석 및 로버 제어</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="doctor" data-cat="tech">
+                        <div class="job-card-header"><h3>의사</h3><span class="job-tag">이공·의료</span></div>
+                        <p>응급 환자 생체징후(Vital) 진단, 감별 진단 및 맞춤형 치료 계획 수립</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="nurse" data-cat="tech">
+                        <div class="job-card-header"><h3>간호사</h3><span class="job-tag">이공·의료</span></div>
+                        <p>환자 생체징후 모니터링, 투약 안전(5 Rights) 준수 및 전인적 간호</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="pharma" data-cat="tech">
+                        <div class="job-card-header"><h3>제약회사 연구원</h3><span class="job-tag">이공·의료</span></div>
+                        <p>신약 후보물질 스크리닝, 세포·전임상 효능 검증 및 임상 데이터 분석</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="lawyer" data-cat="law">
+                        <div class="job-card-header"><h3>변호사</h3><span class="job-tag">법조·치안·금융</span></div>
+                        <p>의뢰인 법률 자문, 판례 및 법령 분석, 논리적 변론 전략 수립</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="banker" data-cat="law">
+                        <div class="job-card-header"><h3>은행원</h3><span class="job-tag">법조·치안·금융</span></div>
+                        <p>기업 여신 심사, 맞춤형 자산관리 포트폴리오 및 금융 소비자 보호</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="math" data-cat="edu">
+                        <div class="job-card-header"><h3>수학 강사</h3><span class="job-tag">교육·재활·예술</span></div>
+                        <p>수학적 개념 시각화, 킬러 문항 사고력 훈련 및 오답 메커니즘 분석</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="therapist" data-cat="edu">
+                        <div class="job-card-header"><h3>물리치료사</h3><span class="job-tag">교육·재활·예술</span></div>
+                        <p>근골격계 기능 평가, 맞춤형 재활 운동 처방 및 통증 완화 치료</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                    <div class="job-card" data-job="composer" data-cat="edu">
+                        <div class="job-card-header"><h3>작곡가</h3><span class="job-tag">교육·재활·예술</span></div>
+                        <p>영상·게임 OST 작편곡, 화성학 기반 사운드 디자인 및 믹싱 프로듀싱</p>
+                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 시뮬레이션 화면 -->
+            <div id="sim-screen" class="view-section">
+                <div class="status-bar">
+                    <div><strong id="sim-title">직업 이름</strong></div>
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <span id="score-display" style="font-weight: 700; color: #38bdf8; display: none;">점수: 0점</span>
+                        <button class="btn btn-secondary" id="exit-sim-btn" style="padding: 4px 10px; font-size: 0.8rem;">나가기</button>
+                    </div>
+                </div>
+
+                <div class="scenario-img-container">
+                    <img id="scenario-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="현장 상황 이미지" onerror="this.src='https://placehold.co/800x400/1e293b/38bdf8?text=Career+Simulation'">
+                </div>
+
+                <div class="scenario-box">
+                    <span class="step-badge" id="step-badge">Stage 1 / 3</span>
+                    <p id="scenario-text" style="margin-top: 6px;">시나리오 내용이 여기에 표시됩니다.</p>
+                </div>
+
+                <div class="choices" id="choices-container"></div>
+
+                <div class="feedback-toast" id="feedback-toast"></div>
+
+                <div class="action-row">
+                    <div></div>
+                    <button class="btn" id="next-btn" style="display:none;">다음 단계로</button>
+                </div>
+            </div>
+
+            <!-- 결과 리포트 화면 -->
+            <div id="report-screen" class="view-section">
+                <h2 style="color: #38bdf8; margin-bottom: 8px;">🎉 진로 체험 완료 리포트</h2>
+                <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 16px;">학생생활기록부 세특 작성용 추천 문구입니다.</p>
+                <div class="report-box" id="report-content">리포트 내용이 생성됩니다.</div>
+                <div style="margin-top: 20px; text-align: right;">
+                    <button class="btn" id="exit-report-btn">처음으로 돌아가기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Unsplash 이미지 맵 (직업별, 스테이지별 고밀도 고화질 이미지)
+            const stageImages = {
+                'history': [
+                    'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80', // 교실 수업
+                    'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80', // 토론 및 질문
+                    'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80'  // 학생 지도
+                ],
+                'police': [
+                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80', // 순찰/치안
+                    'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80', // 현장 조사
+                    'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80'  // 상황 통제
+                ],
+                'elem_teacher': [
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80'
+                ],
+                'dentist': [
+                    'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1606811841689-23dfddce6395?auto=format&fit=crop&w=800&q=80'
+                ],
+                'judge': [
+                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1453945619913-79ec89ba4565?auto=format&fit=crop&w=800&q=80'
+                ],
+                'prosecutor': [
+                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1453945619913-79ec89ba4565?auto=format&fit=crop&w=800&q=80'
+                ],
+                'semicon': [
+                    'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80'
+                ],
+                'nasa': [
+                    'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80'
+                ],
+                'doctor': [
+                    'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80'
+                ],
+                'nurse': [
+                    'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80'
+                ],
+                'pharma': [
+                    'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80'
+                ],
+                'lawyer': [
+                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1453945619913-79ec89ba4565?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'
+                ],
+                'banker': [
+                    'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80'
+                ],
+                'math': [
+                    'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=800&q=80'
+                ],
+                'therapist': [
+                    'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1512290900722-9a70f8a82d8c?auto=format&fit=crop&w=800&q=80'
+                ],
+                'composer': [
+                    'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
+                    'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80'
+                ]
+            };
+
+            const defaultImages = [
+                'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+                'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80'
+            ];
+
+            const scenariosData = {
+                'history': {
+                    title: '역사 선생님',
+                    stages: [
+                        {
+                            step: 1,
+                            text: "[Stage 1] 조우민 학생이 수업 내용과 관련된 질문을 꼬리에 꼬리를 물고 던지며 혼자서 발언을 너무 많이 독점하고 있습니다. 진도가 꽉 막혔고 다른 학생들도 지쳐가는 상황, 어떻게 대처하시겠습니까?",
+                            choices: [
+                                { text: "1. 우민이의 열정을 공개적으로 크게 칭찬해 준 뒤, 남은 궁금증은 수업 후 교무실에 와서 마저 이야기하자고 부드럽게 끊어준다.", score: 25, feedback: "[선택 결과: +25점] 학생의 기를 살려주면서 흐름을 끊었으나, 자칫 우민이가 방어적으로 느낄 수 있어 아쉬움이 남습니다." },
+                                { text: "2. 우민이의 열정을 살려주되, 지금부터는 '질문 포스트잇'에 적어 칠판에 붙이게 하고 수업 말미에 핵심만 골라 단체 토론 주제로 전환한다.", score: 40, feedback: "[선택 결과: +40점] 최적의 판단입니다! 학생의 지적 호기심을 억누르지 않으면서 전체 수업의 주도권과 형평성을 완벽하게 지켜냈습니다." },
+                                { text: "3. 전체 학생들의 학습권 보호를 위해 단호한 어조로 발언을 즉시 제지하고, 수업 분위기를 흐리면 불이익이 있음을 엄격하게 경고한다.", score: 15, feedback: "[선택 결과: +15점] 당장 진도는 나갈 수 있겠지만, 공개적인 제지로 인해 학생이 위축되고 교실 분위기가 경직되었습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            text: "[Stage 2] 전교 1등 이예진 학생이 선생님의 설명 방식이 다소 평이하다고 판단했는지, 반 친구들 앞에서 교과서 외의 심화 사료 해석을 불쑥 꺼내들며 기습적으로 '역사 지식 배틀'을 신청했습니다. 어떻게 응수하시겠습니까?",
+                            choices: [
+                                { text: "1. 예진이의 도전을 유쾌하게 수용하되, 교사와 학생의 대결 구도가 아닌 '학급 전체가 참여하는 모둠별 사료 추리 미션'으로 판을 크게 확장한다.", score: 40, feedback: "[선택 결과: +40점] 훌륭합니다! 예진이의 지적 갈증을 채워주면서 반 전체의 능동적 참여를 이끌어낸 모범적인 명수업 전환입니다." },
+                                { text: "2. 즉석에서 대학원 전공 수준의 심화 사료와 학계 최신 논쟁까지 인용하며 교사의 전문성과 압도적인 지식 깊이를 차갑게 보여준다.", score: 20, feedback: "[선택 결과: +20점] 실력은 증명했으나, 교사와 학생 간의 자존심 싸움으로 비치며 다른 학생들이 학습에서 소외될 위험이 있습니다." },
+                                { text: "3. '수업 시간은 개인의 지식을 과시하는 자리가 아니다'라고 원칙을 강조하며 거절하고, 방과 후 동아리 시간에 따로 질문하라고 안내한다.", score: 10, feedback: "[선택 결과: +10점] 원칙적이긴 하나, 교사가 학생의 도전을 회피한 것처럼 비쳐 신뢰도가 다소 하락할 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            text: "[Stage 3] 김주찬 학생이 모둠 활동 시간 동안 과제는 거들떠도 보지 않고 짝꿍에게 장난을 치며 일부러 엉뚱하고 시끄러운 소리를 내어 교실 분위기를 산만하게 만듭니다. 어떻게 지도하시겠습니까?",
+                            choices: [
+                                { text: "1. 주찬이 곁으로 조용히 다가가 눈을 맞추고 낮은 목소리로 행동을 멈추게 한 뒤, 해당 모둠의 '핵심 발표 및 시연 역할'을 즉시 맡긴다.", score: 40, feedback: "[선택 결과: +40점] 탁월한 생활지도입니다! 망신을 주지 않으면서 에너지를 긍정적인 방향으로 유도해 주찬이의 책임감을 이끌어냈습니다.", isLast: true },
+                                { text: "2. 주찬이의 엉뚱한 장난 소리를 역이용해 '방금 주찬이가 낸 소리를 당시 민중의 탄식 소리로 삼아 즉석 상황극을 해보자'며 유머러스하게 받아친다.", score: 25, feedback: "[선택 결과: +25점] 분위기를 유연하게 풀었으나, 자칫 '장난을 치면 선생님이 수업 중에 받아준다'고 오해해 다음에도 반복할 여지가 있습니다.", isLast: true },
+                                { text: "3. 수업을 일시 중지하고 반 전체가 보는 앞에서 주찬이의 돌발 행동과 공동체에 미치는 피해를 엄중히 훈육한 후 반성문을 부과한다.", score: 10, feedback: "[선택 결과: +10점] 규율은 잡히겠지만, 수업 흐름이 끊기고 학생과의 정서적 유대감이 멀어질 수 있는 강경책입니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                }
+            };
+
+            const jobTitles = {
+                'police': '경찰관',
+                'elem_teacher': '초등학교 선생님',
+                'dentist': '치과의사',
+                'judge': '판사',
+                'prosecutor': '검사',
+                'semicon': '반도체 연구원',
+                'nasa': 'NASA 연구원',
+                'doctor': '의사',
+                'nurse': '간호사',
+                'pharma': '제약회사 연구원',
+                'lawyer': '변호사',
+                'banker': '은행원',
+                'math': '수학 강사',
+                'therapist': '물리치료사',
+                'composer': '작곡가'
+            };
+
+            for (const key in jobTitles) {
+                if (!scenariosData[key]) {
+                    scenariosData[key] = {
+                        title: jobTitles[key],
+                        stages: [
+                            {
+                                step: 1,
+                                text: "[Stage 1] 현장 실무 업무 중 첫 번째 돌발 상황이 발생했습니다. 예상치 못한 변수가 생겼을 때 가장 올바른 대처 방법은 무엇일까요?",
+                                choices: [
+                                    { text: "1. 매뉴얼을 철저히 준수하며 원칙적인 해결책을 우선 적용한다.", score: 30, feedback: "[선택 결과: +30점] 안정적이고 원칙에 충실한 대처였습니다." },
+                                    { text: "2. 현장 상황의 유연성을 살려 신속하게 창의적 해결책을 도모한다.", score: 40, feedback: "[선택 결과: +40점] 탁월한 센스로 문제를 매끄럽게 해결했습니다!" },
+                                    { text: "3. 주변 동료에게 전적으로 결정을 위임하고 지시를 기다린다.", score: 15, feedback: "[선택 결과: +15점] 주도성이 다소 아쉬운 선택입니다." }
+                                ]
+                            },
+                            {
+                                step: 2,
+                                text: "[Stage 2] 업무 진행 중 이해관계가 엇갈리는 갈등 상황이 발생했습니다. 어떻게 조율하시겠습니까?",
+                                choices: [
+                                    { text: "1. 양측의 입장을 공정하게 경청하고 절충안을 도출한다.", score: 40, feedback: "[선택 결과: +40점] 균형 잡힌 시각으로 갈등을 원만히 해결했습니다." },
+                                    { text: "2. 규정과 법적 기준을 엄격하게 적용하여 단호하게 처리한다.", score: 25, feedback: "[선택 결과: +25점] 원칙은 지켰으나 유연성이 다소 부족했습니다." },
+                                    { text: "3. 갈등 상황을 잠시 보류하고 다른 업무를 먼저 처리한다.", score: 10, feedback: "[선택 결과: +10점] 문제가 더욱 커질 위험이 있습니다." }
+                                ]
+                            },
+                            {
+                                step: 3,
+                                text: "[Stage 3] 최종 프로젝트 마감을 앞두고 돌발 오류가 발견되었습니다. 마지막 결정을 내려주세요.",
+                                choices: [
+                                    { text: "1. 원인을 철저히 분석하고 투명하게 공유한 뒤 안전하게 개선한다.", score: 40, feedback: "[선택 결과: +40점] 전문가로서 훌륭한 마무리입니다!", isLast: true },
+                                    { text: "2. 일정을 맞추기 위해 핵심 기능 위주로 빠르게 마감한다.", score: 20, feedback: "[선택 결과: +20점] 마감은 지켰으나 완성도에 아쉬움이 남습니다.", isLast: true },
+                                    { text: "3. 일정을 연기하고 처음부터 다시 검토한다.", score: 15, feedback: "[선택 결과: +15점] 리스크는 줄였으나 효율성이 떨어집니다.", isLast: true }
+                                ]
+                            }
+                        ]
+                    };
+                }
+            }
+
+            let currentCareerKey = '';
+            let currentStepIndex = 0;
+            let totalScore = 0;
+
+            const switchView = (viewId) => {
+                document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+                const target = document.getElementById(viewId);
+                if (target) target.classList.add('active');
+            };
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const cat = btn.getAttribute('data-cat');
+                    document.querySelectorAll('.job-card').forEach(card => {
+                        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const startSimulation = (careerKey) => {
+                currentCareerKey = careerKey;
+                currentStepIndex = 0;
+                totalScore = 0;
+
+                const data = scenariosData[careerKey] || scenariosData['history'];
+                document.getElementById('sim-title').innerText = data.title;
+                switchView('sim-screen');
+                loadStage();
+            };
+
+            document.querySelectorAll('.job-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const job = card.getAttribute('data-job');
+                    if (job) {
+                        startSimulation(job);
+                    }
+                });
+            });
+
+            const loadStage = () => {
+                const data = scenariosData[currentCareerKey].stages[currentStepIndex];
+                document.getElementById('step-badge').innerText = `Stage ${data.step} / 3`;
+                document.getElementById('scenario-text').innerText = data.text;
+                
+                // 점수는 고르기 전에는 숨김
+                const scoreDisplay = document.getElementById('score-display');
+                scoreDisplay.style.display = 'none';
+                scoreDisplay.innerText = `점수: ${totalScore}점`;
+
+                // 스테이지별 맞춤형 고화질 이미지 동적 렌더링
+                const imgEl = document.getElementById('scenario-img');
+                const careerImgs = stageImages[currentCareerKey] || defaultImages;
+                imgEl.src = careerImgs[currentStepIndex] || defaultImages[0];
+
+                const feedbackToast = document.getElementById('feedback-toast');
+                feedbackToast.style.display = 'none';
+                feedbackToast.innerHTML = '';
+                
+                const nextBtn = document.getElementById('next-btn');
+                nextBtn.style.display = 'none';
+
+                const container = document.getElementById('choices-container');
+                container.innerHTML = '';
+
+                data.choices.forEach(choice => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-btn';
+                    btn.innerText = choice.text; // 선택 전에는 점수나 좋고 나쁨을 알 수 없도록 텍스트만 노출
+                    btn.addEventListener('click', () => handleChoice(choice, btn));
+                    container.appendChild(btn);
+                });
+            };
+
+            const handleChoice = (choice, selectedBtn) => {
+                totalScore += choice.score;
+                
+                // 선택 후에만 점수 표시
+                const scoreDisplay = document.getElementById('score-display');
+                scoreDisplay.innerText = `점수: ${totalScore}점`;
+                scoreDisplay.style.display = 'inline-block';
+
+                document.querySelectorAll('.choices .choice-btn').forEach(b => {
+                    b.disabled = true;
+                    if (b === selectedBtn) {
+                        b.style.borderColor = '#38bdf8';
+                        b.style.background = '#1e293b';
+                    }
+                });
+
+                const feedbackToast = document.getElementById('feedback-toast');
+                feedbackToast.innerHTML = `<strong>[선택 결과 및 피드백]</strong><br>${choice.feedback}`;
+                feedbackToast.style.display = 'block';
+
+                const nextBtn = document.getElementById('next-btn');
+                nextBtn.style.display = 'inline-block';
+                
+                const newNextBtn = nextBtn.cloneNode(true);
+                nextBtn.parentNode.replaceChild(newNextBtn, nextBtn);
+
+                if (choice.isLast) {
+                    newNextBtn.innerText = "결과 리포트 보기";
+                    newNextBtn.addEventListener('click', showReport);
+                } else {
+                    newNextBtn.innerText = "다음 단계로";
+                    newNextBtn.addEventListener('click', proceedNext);
+                }
+            };
+
+            const proceedNext = () => {
+                currentStepIndex++;
+                loadStage();
+            };
+
+            const showReport = () => {
+                switchView('report-screen');
+
+                let evalText = "실무 현장의 변수를 유연하게 대처하며 뛰어난 역량을 발휘함.";
+                if (totalScore >= 110) {
+                    evalText = "최상위 수준의 전문적 통찰력과 상황 판단력을 완벽히 갖춤.";
+                }
+
+                let summaryText = `해당 직무 체험 시뮬레이션 과정에서 직면한 고난도 현장 상황마다 구조적 원인을 분석하고 윤리적·실무적 책임을 균형 있게 고려하여 주도적으로 해결책을 도출하는 뛰어난 문제해결 역량을 입증함.`;
+                if (currentCareerKey === 'history') {
+                    summaryText = `역사 교사 직무 시뮬레이션 과정에서 수업 중 발생하는 다양한 교실 내 돌발 상황(학생의 과도한 발화, 학업적 도전, 수업 집중 저해 등)을 권위나 처벌이 아닌 대화와 창의적 참여형 수업 설계로 유연하게 해결함. 학생 개개인의 특성을 존중하면서도 교실 전체의 학습 주도권을 흔들림 없이 유지하는 뛰어난 교직 소양과 생활지도 역량을 보여줌.`;
+                }
+
+                document.getElementById('report-content').innerText = 
+                    `[진로 체험 최종 리포트]\n` +
+                    `- 직업명: ${scenariosData[currentCareerKey].title}\n` +
+                    `- 총 획득 점수: ${totalScore}점 / 120점 만점\n` +
+                    `- 종합 평가: ${evalText}\n\n` +
+                    `- 세특 활용 추천 문구:\n${summaryText}`;
+            };
+
+            document.getElementById('exit-sim-btn').addEventListener('click', () => {
+                switchView('lobby-screen');
+            });
+
+            document.getElementById('exit-report-btn').addEventListener('click', () => {
+                switchView('lobby-screen');
+            });
+        });
+    </script>
+</body>
+</html>
