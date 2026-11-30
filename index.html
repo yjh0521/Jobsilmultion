@@ -6,167 +6,111 @@
     <title>OUR FUTURE 진로 체험 시뮬레이터 ULTIMATE</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
-        body { background-color: #0b0f19; color: #f3f4f6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
-        .container { width: 100%; max-width: 840px; background: #111827; border: 2px solid #374151; border-radius: 16px; box-shadow: 0 12px 32px rgba(0,0,0,0.6); overflow: hidden; display: flex; flex-direction: column; }
+        body { background-color: #0b0f19; color: #f3f4f6; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; }
+        .container { width: 100%; max-width: 860px; background: #111827; border: 2px solid #374151; border-radius: 18px; box-shadow: 0 16px 40px rgba(0,0,0,0.65); overflow: hidden; display: flex; flex-direction: column; }
         header { background: linear-gradient(90deg, #1e293b, #0f172a); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #334155; }
-        header h1 { font-size: 1.25rem; color: #38bdf8; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; }
-        .badge { background: #2563eb; color: white; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
-        .content { padding: 24px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
-        .lobby-desc { font-size: 0.95rem; color: #cbd5e1; line-height: 1.5; margin-bottom: 12px; }
-        .categories { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-        .cat-btn { background: #1e293b; border: 1px solid #475569; color: #cbd5e1; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: background 0.15s, border-color 0.15s; }
-        .cat-btn.active, .cat-btn:hover { background: #3b82f6; border-color: #3b82f6; color: white; }
-        .job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; width: 100%; margin-top: 8px; }
-        .job-card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; cursor: pointer; transition: transform 0.15s, border-color 0.15s; display: flex; flex-direction: column; gap: 8px; }
-        .job-card:hover { border-color: #38bdf8; transform: translateY(-2px); background: #263349; }
-        .job-card-header { display: flex; justify-content: space-between; align-items: center; }
-        .job-card h3 { font-size: 1.05rem; color: #f8fafc; }
-        .job-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #0f172a; color: #94a3b8; border: 1px solid #334155; }
-        .job-card p { font-size: 0.82rem; color: #94a3b8; line-height: 1.4; }
-        .status-bar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 8px; border: 1px solid #334155; font-size: 0.9rem; }
-        .scenario-box { background: #1e293b; border-left: 4px solid #38bdf8; border-radius: 8px; padding: 16px; font-size: 1rem; line-height: 1.6; color: #f1f5f9; }
-        .step-badge { display: inline-block; background: #0284c7; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
-        .scenario-img-container { width: 100%; height: 200px; border-radius: 8px; overflow: hidden; margin-bottom: 14px; border: 1px solid #334155; position: relative; background: #0f172a; }
-        .scenario-img-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
-        .scenario-img-container img:hover { transform: scale(1.03); }
-        .feedback-toast { background: #1e293b; border: 1px solid #334155; color: #f1f5f9; padding: 14px; border-radius: 8px; font-size: 0.92rem; line-height: 1.5; display: none; }
+        header h1 { font-size: 1.15rem; color: #38bdf8; letter-spacing: 0.4px; display: flex; align-items: center; gap: 8px; font-weight: 800; }
+        .badge { background: linear-gradient(135deg, #2563eb, #4f46e5); color: white; padding: 6px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+        .content { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+        .lobby-desc { font-size: 0.95rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 4px; }
+        .categories { display: flex; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+        .cat-btn { background: #1e293b; border: 1px solid #475569; color: #cbd5e1; padding: 9px 14px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 700; transition: all 0.15s; }
+        .cat-btn.active, .cat-btn:hover { background: #2563eb; border-color: #38bdf8; color: white; }
+        .job-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; width: 100%; }
+        .job-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; cursor: pointer; transition: transform 0.18s, border-color 0.18s, background 0.18s; display: flex; flex-direction: column; gap: 8px; }
+        .job-card:hover { border-color: #38bdf8; transform: translateY(-3px); background: #253349; }
+        .job-card-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+        .job-card h3 { font-size: 1.05rem; color: #f8fafc; font-weight: 800; }
+        .job-tag { font-size: 0.7rem; padding: 3px 7px; border-radius: 6px; background: #0f172a; color: #94a3b8; border: 1px solid #334155; white-space: nowrap; }
+        .protagonist-label { font-size: 0.82rem; color: #38bdf8; font-weight: 800; }
+        .job-card p { font-size: 0.83rem; color: #94a3b8; line-height: 1.45; }
+
+        /* 캐릭터 인트로 화면 */
+        .intro-box { display: flex; flex-direction: column; align-items: center; text-align: center; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); border: 2px solid #38bdf8; border-radius: 16px; padding: 28px 20px; gap: 18px; box-shadow: 0 0 30px rgba(56, 189, 248, 0.2); }
+        .intro-svg-wrap { width: 220px; height: 220px; border-radius: 50%; border: 3px solid #38bdf8; background: #0b0f19; overflow: hidden; box-shadow: 0 0 25px rgba(56, 189, 248, 0.45); animation: gentleFloat 2.4s infinite ease-in-out; }
+        @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .intro-quote { font-size: 1.32rem; font-weight: 900; color: #f8fafc; line-height: 1.45; text-shadow: 0 2px 12px rgba(56, 189, 248, 0.45); }
+        .intro-sub { font-size: 0.92rem; color: #94a3b8; max-width: 540px; line-height: 1.55; }
+
+        /* 시뮬레이션 플레이 화면 */
+        .status-bar { display: flex; justify-content: space-between; align-items: center; background: #1e293b; padding: 12px 16px; border-radius: 10px; border: 1px solid #334155; font-size: 0.92rem; }
+        .char-stage-wrap { width: 100%; height: 215px; border-radius: 12px; overflow: hidden; border: 1px solid #334155; background: radial-gradient(circle at 50% 35%, #1e293b, #090d16); display: flex; align-items: center; justify-content: center; position: relative; }
+        .char-stage-wrap svg { width: 100%; height: 100%; max-width: 380px; }
+        .mood-pill { position: absolute; top: 12px; right: 12px; background: rgba(15, 23, 42, 0.85); border: 1px solid #475569; color: #38bdf8; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        .scenario-box { background: #1e293b; border-left: 4px solid #38bdf8; border-radius: 10px; padding: 18px; font-size: 0.98rem; line-height: 1.65; color: #f1f5f9; }
+        .step-badge { display: inline-block; background: #0284c7; color: #fff; font-size: 0.76rem; font-weight: 800; padding: 3px 10px; border-radius: 6px; margin-bottom: 8px; }
         .choices { display: flex; flex-direction: column; gap: 10px; }
-        .choice-btn { background: #1e293b; border: 1px solid #475569; color: #f8fafc; padding: 14px 16px; border-radius: 8px; text-align: left; cursor: pointer; font-size: 0.95rem; transition: background 0.15s, border-color 0.15s; line-height: 1.4; }
-        .choice-btn:hover:not(:disabled) { background: #334155; border-color: #38bdf8; }
-        .choice-btn:disabled { cursor: default; opacity: 0.7; }
-        .action-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
-        .btn { background: #2563eb; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: background 0.15s; font-size: 0.9rem; }
+        .choice-btn { background: #1e293b; border: 1px solid #475569; color: #f8fafc; padding: 14px 16px; border-radius: 10px; text-align: left; cursor: pointer; font-size: 0.94rem; transition: all 0.15s; line-height: 1.5; }
+        .choice-btn:hover:not(:disabled) { background: #2d3b52; border-color: #38bdf8; transform: translateX(3px); }
+        .choice-btn:disabled { cursor: default; opacity: 0.72; }
+        .feedback-toast { background: #0f172a; border: 1px solid #38bdf8; color: #f1f5f9; padding: 15px; border-radius: 10px; font-size: 0.92rem; line-height: 1.55; display: none; }
+        .action-row { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+        .btn { background: #2563eb; color: white; border: none; padding: 11px 20px; border-radius: 10px; font-weight: 800; cursor: pointer; transition: background 0.15s; font-size: 0.92rem; }
         .btn:hover { background: #1d4ed8; }
         .btn-secondary { background: #475569; }
         .btn-secondary:hover { background: #334155; }
         .view-section { display: none; }
-        .view-section.active { display: flex; flex-direction: column; gap: 20px; }
-        .report-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 18px; font-size: 0.9rem; line-height: 1.65; white-space: pre-wrap; color: #e2e8f0; max-height: 320px; overflow-y: auto; }
+        .view-section.active { display: flex; flex-direction: column; gap: 16px; }
+        .report-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 18px; font-size: 0.92rem; line-height: 1.7; white-space: pre-wrap; color: #e2e8f0; max-height: 360px; overflow-y: auto; }
+        .copy-msg { font-size: 0.82rem; color: #34d399; font-weight: 700; display: none; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🚀 OUR FUTURE 진로 시뮬레이터</h1>
-            <div class="badge">16개 직업 · 실무 미션</div>
+            <h1>🚀 OUR FUTURE 진로 체험 시뮬레이터 ULTIMATE</h1>
+            <div class="badge">14개 직업 · 실전 시뮬레이션</div>
         </header>
 
         <div class="content">
-            <!-- 로비 화면 -->
+            <!-- 1. 로비 화면 -->
             <div id="lobby-screen" class="view-section active">
                 <p class="lobby-desc">
-                    직업을 선택해 현장의 돌발 미션을 해결하세요!
-                    완료 시 <b>생기부 세특 맞춤형 활동 리포트</b>가 자동 생성됩니다.
+                    직업과 주인공을 선택해 현장의 다양한 미션을 해결하고 나만의 진로 역량을 확인해 보세요!
                 </p>
 
                 <div class="categories">
-                    <button class="cat-btn active" data-cat="all">전체 (16)</button>
-                    <button class="cat-btn" data-cat="edu">교육·재활·예술 (5)</button>
-                    <button class="cat-btn" data-cat="tech">이공·우주·의료 (6)</button>
-                    <button class="cat-btn" data-cat="law">법조·치안·금융 (5)</button>
+                    <button class="cat-btn active" data-cat="all">전체 (14)</button>
+                    <button class="cat-btn" data-cat="science">과학·공학·의료 (6)</button>
+                    <button class="cat-btn" data-cat="creative">예술·미디어·문학 (4)</button>
+                    <button class="cat-btn" data-cat="social">교육·금융·비즈니스 (4)</button>
                 </div>
 
-                <div class="job-grid">
-                    <div class="job-card" data-job="history" data-cat="edu">
-                        <div class="job-card-header"><h3>역사 선생님</h3><span class="job-tag">교육·재활·예술</span></div>
-                        <p>교실 속 돌발 상황 대처 및 학생 맞춤형 생활지도 미션</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 시뮬레이션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="police" data-cat="law">
-                        <div class="job-card-header"><h3>경찰관</h3><span class="job-tag">법조·치안·금융</span></div>
-                        <p>스마트 치안 순찰, 분실물·실종자 추적 및 교통 안전 관리</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="elem_teacher" data-cat="edu">
-                        <div class="job-card-header"><h3>초등학교 선생님</h3><span class="job-tag">교육·재활·예술</span></div>
-                        <p>기초 학력 지도, 또래 관계 중재 및 창의적 체험 활동 설계</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="dentist" data-cat="tech">
-                        <div class="job-card-header"><h3>치과의사</h3><span class="job-tag">이공·의료</span></div>
-                        <p>구강 질환 정밀 진단, 디지털 3D 보철 설계 및 예방 치의학 진료</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="judge" data-cat="law">
-                        <div class="job-card-header"><h3>판사</h3><span class="job-tag">법조·치안·금융</span></div>
-                        <p>법리 해석, 증거 능력 심사 및 공정한 판결문 작성</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="prosecutor" data-cat="law">
-                        <div class="job-card-header"><h3>검사</h3><span class="job-tag">법조·치안·금융</span></div>
-                        <p>공익의 대표자로서 객관적 증거 보완 수사 및 공소 유지</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="semicon" data-cat="tech">
-                        <div class="job-card-header"><h3>반도체 연구원</h3><span class="job-tag">이공·의료</span></div>
-                        <p>초미세 나노 공정 설계, 웨이퍼 수율 분석 및 차세대 칩 개발</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="nasa" data-cat="tech">
-                        <div class="job-card-header"><h3>NASA 연구원</h3><span class="job-tag">이공·의료</span></div>
-                        <p>심우주 탐사선 궤도 계산, 텔레메트리 신호 분석 및 로버 제어</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="doctor" data-cat="tech">
-                        <div class="job-card-header"><h3>의사</h3><span class="job-tag">이공·의료</span></div>
-                        <p>응급 환자 생체징후(Vital) 진단, 감별 진단 및 맞춤형 치료 계획 수립</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="nurse" data-cat="tech">
-                        <div class="job-card-header"><h3>간호사</h3><span class="job-tag">이공·의료</span></div>
-                        <p>환자 생체징후 모니터링, 투약 안전(5 Rights) 준수 및 전인적 간호</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="pharma" data-cat="tech">
-                        <div class="job-card-header"><h3>제약회사 연구원</h3><span class="job-tag">이공·의료</span></div>
-                        <p>신약 후보물질 스크리닝, 세포·전임상 효능 검증 및 임상 데이터 분석</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="lawyer" data-cat="law">
-                        <div class="job-card-header"><h3>변호사</h3><span class="job-tag">법조·치안·금융</span></div>
-                        <p>의뢰인 법률 자문, 판례 및 법령 분석, 논리적 변론 전략 수립</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="banker" data-cat="law">
-                        <div class="job-card-header"><h3>은행원</h3><span class="job-tag">법조·치안·금융</span></div>
-                        <p>기업 여신 심사, 맞춤형 자산관리 포트폴리오 및 금융 소비자 보호</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="math" data-cat="edu">
-                        <div class="job-card-header"><h3>수학 강사</h3><span class="job-tag">교육·재활·예술</span></div>
-                        <p>수학적 개념 시각화, 킬러 문항 사고력 훈련 및 오답 메커니즘 분석</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="therapist" data-cat="edu">
-                        <div class="job-card-header"><h3>물리치료사</h3><span class="job-tag">교육·재활·예술</span></div>
-                        <p>근골격계 기능 평가, 맞춤형 재활 운동 처방 및 통증 완화 치료</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
-                    </div>
-                    <div class="job-card" data-job="composer" data-cat="edu">
-                        <div class="job-card-header"><h3>작곡가</h3><span class="job-tag">교육·재활·예술</span></div>
-                        <p>영상·게임 OST 작편곡, 화성학 기반 사운드 디자인 및 믹싱 프로듀싱</p>
-                        <span style="font-size:0.78rem; color:#38bdf8; font-weight:600; margin-top:auto;">▶ 현장 미션 시작</span>
+                <div class="job-grid" id="job-grid"></div>
+            </div>
+
+            <!-- 2. 캐릭터 인트로 화면 -->
+            <div id="intro-screen" class="view-section">
+                <div class="intro-box">
+                    <span class="step-badge" id="intro-role-badge">역사 선생님 · 박종석</span>
+                    <div class="intro-svg-wrap" id="intro-svg"></div>
+                    <div class="intro-quote" id="intro-quote">"내 이름은 박종석. 더 강해질 것이다."</div>
+                    <p class="intro-sub" id="intro-desc">현장의 즐거운 미션들을 해결하고 최고의 전문가로 성장하는 여정이 시작됩니다.</p>
+                    <div style="display:flex; gap:10px; margin-top:6px;">
+                        <button class="btn btn-secondary" id="intro-back-btn">직업 다시 고르기</button>
+                        <button class="btn" id="intro-start-btn">시뮬레이션 시작하기</button>
                     </div>
                 </div>
             </div>
 
-            <!-- 시뮬레이션 화면 -->
+            <!-- 3. 시뮬레이션 진행 화면 -->
             <div id="sim-screen" class="view-section">
                 <div class="status-bar">
-                    <div><strong id="sim-title">직업 이름</strong></div>
-                    <div style="display: flex; gap: 12px; align-items: center;">
-                        <span id="score-display" style="font-weight: 700; color: #38bdf8; display: none;">점수: 0점</span>
-                        <button class="btn btn-secondary" id="exit-sim-btn" style="padding: 4px 10px; font-size: 0.8rem;">나가기</button>
+                    <div><strong id="sim-title" style="color:#f8fafc;">직업 이름</strong> <span id="sim-protagonist" style="color:#38bdf8; font-size:0.86rem; font-weight:700; margin-left:6px;"></span></div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <span id="score-display" style="font-weight: 800; color: #38bdf8; display: none;">점수: 0점</span>
+                        <button class="btn btn-secondary" id="exit-sim-btn" style="padding: 6px 12px; font-size: 0.8rem;">나가기</button>
                     </div>
                 </div>
 
-                <div class="scenario-img-container">
-                    <img id="scenario-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="현장 상황 이미지" onerror="this.src='https://placehold.co/800x400/1e293b/38bdf8?text=Career+Simulation'">
+                <div class="char-stage-wrap" id="char-stage-wrap">
+                    <span class="mood-pill" id="mood-pill">상태: 현장 대응</span>
+                    <div id="stage-svg-container" style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;"></div>
                 </div>
 
                 <div class="scenario-box">
-                    <span class="step-badge" id="step-badge">Stage 1 / 3</span>
-                    <p id="scenario-text" style="margin-top: 6px;">시나리오 내용이 여기에 표시됩니다.</p>
+                    <span class="step-badge" id="step-badge">Stage 1 / 7</span>
+                    <p id="scenario-text">시나리오 내용이 여기에 표시됩니다.</p>
                 </div>
 
                 <div class="choices" id="choices-container"></div>
@@ -179,12 +123,16 @@
                 </div>
             </div>
 
-            <!-- 결과 리포트 화면 -->
+            <!-- 4. 결과 리포트 화면 -->
             <div id="report-screen" class="view-section">
-                <h2 style="color: #38bdf8; margin-bottom: 8px;">🎉 진로 체험 완료 리포트</h2>
-                <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 16px;">학생생활기록부 세특 작성용 추천 문구입니다.</p>
+                <h2 style="color: #38bdf8; font-size:1.3rem;">🎉 진로 체험 완료 리포트</h2>
+                <p style="font-size: 0.9rem; color: #94a3b8;">시뮬레이션 선택 결과를 바탕으로 정리한 종합 활동 피드백입니다.</p>
                 <div class="report-box" id="report-content">리포트 내용이 생성됩니다.</div>
-                <div style="margin-top: 20px; text-align: right;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:6px;">
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <button class="btn btn-secondary" id="copy-report-btn">📋 리포트 복사하기</button>
+                        <span class="copy-msg" id="copy-msg">복사 완료!</span>
+                    </div>
                     <button class="btn" id="exit-report-btn">처음으로 돌아가기</button>
                 </div>
             </div>
@@ -193,186 +141,1530 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Unsplash 이미지 맵 (직업별, 스테이지별 고밀도 고화질 이미지)
-            const stageImages = {
-                'history': [
-                    'https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80', // 교실 수업
-                    'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80', // 토론 및 질문
-                    'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80'  // 학생 지도
-                ],
-                'police': [
-                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80', // 순찰/치안
-                    'https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80', // 현장 조사
-                    'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80'  // 상황 통제
-                ],
-                'elem_teacher': [
-                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80'
-                ],
-                'dentist': [
-                    'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1606811841689-23dfddce6395?auto=format&fit=crop&w=800&q=80'
-                ],
-                'judge': [
-                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1453945619913-79ec89ba4565?auto=format&fit=crop&w=800&q=80'
-                ],
-                'prosecutor': [
-                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1453945619913-79ec89ba4565?auto=format&fit=crop&w=800&q=80'
-                ],
-                'semicon': [
-                    'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80'
-                ],
-                'nasa': [
-                    'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=800&q=80'
-                ],
-                'doctor': [
-                    'https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=800&q=80'
-                ],
-                'nurse': [
-                    'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80'
-                ],
-                'pharma': [
-                    'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1579165466741-7f35e4755660?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80'
-                ],
-                'lawyer': [
-                    'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1453945619913-79ec89ba4565?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80'
-                ],
-                'banker': [
-                    'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=800&q=80'
-                ],
-                'math': [
-                    'https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1596495577886-d920f1fb7238?auto=format&fit=crop&w=800&q=80'
-                ],
-                'therapist': [
-                    'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1512290900722-9a70f8a82d8c?auto=format&fit=crop&w=800&q=80'
-                ],
-                'composer': [
-                    'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
-                    'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80'
-                ]
+            // ==========================================
+            // 1. 14명 주인공 맞춤형 캐릭터 SVG 일러스트
+            // ==========================================
+            const charConfigs = {
+                history: { name: '박종석', hair: '#1e293b', outfit: '#334155', accent: '#38bdf8', accessory: 'glasses', prop: 'book', hairStyle: 'spiky' },
+                semicon: { name: '고건이', hair: '#0f172a', outfit: '#e2e8f0', accent: '#22d3ee', accessory: 'visor', prop: 'wafer', hairStyle: 'neat' },
+                pharma: { name: '이예진', hair: '#451a03', outfit: '#f8fafc', accent: '#34d399', accessory: 'glasses', prop: 'flask', hairStyle: 'ponytail' },
+                creator: { name: '김지민', hair: '#1e293b', outfit: '#2563eb', accent: '#60a5fa', accessory: 'headset', prop: 'camera', hairStyle: 'spiky' },
+                biotech: { name: '박세영', hair: '#3f2e3e', outfit: '#f8fafc', accent: '#a78bfa', accessory: 'glasses', prop: 'dna', hairStyle: 'long' },
+                agri: { name: '김기주', hair: '#1f2937', outfit: '#15803d', accent: '#4ade80', accessory: 'cap', prop: 'plant', hairStyle: 'neat' },
+                aerospace: { name: '임태완', hair: '#0f172a', outfit: '#ea580c', accent: '#38bdf8', accessory: 'visor', prop: 'rocket', hairStyle: 'spiky' },
+                composer: { name: '설윤아', hair: '#3b0764', outfit: '#ec4899', accent: '#f472b6', accessory: 'headset', prop: 'note', hairStyle: 'long' },
+                designer: { name: '최민선', hair: '#78350f', outfit: '#7c3aed', accent: '#c084fc', accessory: 'glasses', prop: 'palette', hairStyle: 'bob' },
+                radiologist: { name: '박민서', hair: '#1e1b4b', outfit: '#0284c7', accent: '#7dd3fc', accessory: 'none', prop: 'scan', hairStyle: 'ponytail' },
+                banker: { name: '박준수', hair: '#1e293b', outfit: '#1e3a8a', accent: '#fbbf24', accessory: 'glasses', prop: 'card', hairStyle: 'neat' },
+                writer: { name: '안채영', hair: '#4c1d95', outfit: '#be185d', accent: '#f9a8d4', accessory: 'none', prop: 'pen', hairStyle: 'long' },
+                marketer: { name: '박서연', hair: '#713f12', outfit: '#d97706', accent: '#fde047', accessory: 'none', prop: 'chart', hairStyle: 'bob' },
+                engineer: { name: '조우민', hair: '#1e293b', outfit: '#4338ca', accent: '#818cf8', accessory: 'glasses', prop: 'gear', hairStyle: 'spiky' }
             };
 
-            const defaultImages = [
-                'https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80',
-                'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
-                'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80'
-            ];
+            function renderCharacterSVG(careerKey, mood = 'smiling') {
+                const cfg = charConfigs[careerKey] || charConfigs.history;
+                let auraColor = cfg.accent;
+                let effectSVG = '';
 
+                if (mood === 'determined') {
+                    effectSVG = `
+                        <circle cx="150" cy="130" r="105" fill="none" stroke="${cfg.accent}" stroke-width="2" stroke-dasharray="8 6" opacity="0.7"/>
+                        <polygon points="45,45 50,60 65,65 50,70 45,85 40,70 25,65 40,60" fill="#fbbf24" opacity="0.9"/>
+                        <polygon points="255,55 259,67 271,71 259,75 255,87 251,75 239,71 251,67" fill="#38bdf8" opacity="0.9"/>
+                    `;
+                } else if (mood === 'surprised') {
+                    effectSVG = `
+                        <path d="M208 82 C214 92 214 100 208 100 C202 100 202 92 208 82 Z" fill="#38bdf8"/>
+                        <path d="M220 96 C225 104 225 110 220 110 C215 110 215 104 220 96 Z" fill="#7dd3fc"/>
+                        <circle cx="80" cy="80" r="12" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+                        <text x="80" y="85" fill="#fbbf24" font-size="14" font-weight="900" text-anchor="middle">?</text>
+                    `;
+                } else if (mood === 'thoughtful') {
+                    effectSVG = `
+                        <circle cx="222" cy="76" r="16" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                        <text x="222" y="82" fill="#38bdf8" font-size="18" font-weight="900" text-anchor="middle">!</text>
+                    `;
+                } else {
+                    effectSVG = `
+                        <polygon points="225,62 228,71 237,74 228,77 225,86 222,77 213,74 222,71" fill="#fbbf24"/>
+                    `;
+                }
+
+                let backHair = '';
+                let frontHair = '';
+                if (cfg.hairStyle === 'long') {
+                    backHair = `<path d="M95 105 C90 165 88 205 102 225 L198 225 C212 205 210 165 205 105 Z" fill="${cfg.hair}"/>`;
+                    frontHair = `<path d="M100 105 C100 62 200 62 200 105 C185 88 165 85 150 96 C135 85 115 88 100 105 Z" fill="${cfg.hair}"/>`;
+                } else if (cfg.hairStyle === 'ponytail') {
+                    backHair = `<path d="M188 85 C225 80 232 135 212 165 C202 145 198 115 188 95 Z" fill="${cfg.hair}"/>`;
+                    frontHair = `<path d="M102 106 C102 64 198 64 198 106 C180 86 120 86 102 106 Z" fill="${cfg.hair}"/>`;
+                } else if (cfg.hairStyle === 'bob') {
+                    backHair = `<path d="M96 105 C92 145 96 168 112 172 L188 172 C204 168 208 145 204 105 Z" fill="${cfg.hair}"/>`;
+                    frontHair = `<path d="M100 106 C100 64 200 64 200 106 C175 90 125 90 100 106 Z" fill="${cfg.hair}"/>`;
+                } else if (cfg.hairStyle === 'spiky') {
+                    frontHair = `<path d="M100 105 L96 78 L116 86 L128 62 L148 80 L166 60 L180 82 L202 74 L198 105 C180 88 120 88 100 105 Z" fill="${cfg.hair}"/>`;
+                } else {
+                    frontHair = `<path d="M102 106 C102 64 198 64 198 106 C182 86 155 86 145 96 C130 86 115 88 102 106 Z" fill="${cfg.hair}"/>`;
+                }
+
+                let eyesAndMouth = '';
+                if (mood === 'surprised') {
+                    eyesAndMouth = `
+                        <circle cx="131" cy="116" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="131" cy="116" r="2.8" fill="#0f172a"/>
+                        <circle cx="169" cy="116" r="7" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="169" cy="116" r="2.8" fill="#0f172a"/>
+                        <path d="M120 103 Q131 99 138 105 M180 103 Q169 99 162 105" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="150" cy="142" rx="6" ry="5" fill="#fb7185" stroke="#991b1b" stroke-width="2"/>
+                    `;
+                } else if (mood === 'thoughtful') {
+                    eyesAndMouth = `
+                        <path d="M121 115 L141 117 L121 119 Z" fill="#0f172a"/>
+                        <path d="M179 115 L159 117 L179 119 Z" fill="#0f172a"/>
+                        <path d="M120 106 L141 110 M180 106 L159 110" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M141 142 Q150 145 159 141" stroke="#7c2d12" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                    `;
+                } else if (mood === 'determined') {
+                    eyesAndMouth = `
+                        <circle cx="131" cy="116" r="6.5" fill="#0f172a"/>
+                        <circle cx="133" cy="114" r="2.5" fill="#38bdf8"/>
+                        <circle cx="169" cy="116" r="6.5" fill="#0f172a"/>
+                        <circle cx="171" cy="114" r="2.5" fill="#38bdf8"/>
+                        <path d="M119 105 L141 110 M181 105 L159 110" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M138 139 Q150 149 162 139" stroke="#7c2d12" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                    `;
+                } else {
+                    eyesAndMouth = `
+                        <circle cx="131" cy="116" r="6" fill="#0f172a"/>
+                        <circle cx="133" cy="114" r="2.2" fill="#ffffff"/>
+                        <circle cx="169" cy="116" r="6" fill="#0f172a"/>
+                        <circle cx="171" cy="114" r="2.2" fill="#ffffff"/>
+                        <path d="M121 106 Q131 102 140 106 M160 106 Q169 102 179 106" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                        <path d="M139 138 Q150 148 161 138" stroke="#991b1b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                    `;
+                }
+
+                let accessorySVG = '';
+                if (cfg.accessory === 'glasses') {
+                    accessorySVG = `
+                        <rect x="117" y="108" width="26" height="16" rx="4" fill="rgba(255,255,255,0.15)" stroke="#94a3b8" stroke-width="2.2"/>
+                        <rect x="157" y="108" width="26" height="16" rx="4" fill="rgba(255,255,255,0.15)" stroke="#94a3b8" stroke-width="2.2"/>
+                        <line x1="143" y1="115" x2="157" y2="115" stroke="#94a3b8" stroke-width="2.2"/>
+                    `;
+                } else if (cfg.accessory === 'headset') {
+                    accessorySVG = `
+                        <path d="M98 115 C98 62 202 62 202 115" fill="none" stroke="#38bdf8" stroke-width="5"/>
+                        <rect x="90" y="104" width="12" height="24" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                        <rect x="198" y="104" width="12" height="24" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                    `;
+                } else if (cfg.accessory === 'visor') {
+                    accessorySVG = `
+                        <rect x="114" y="107" width="72" height="17" rx="6" fill="rgba(34, 211, 238, 0.25)" stroke="#22d3ee" stroke-width="2"/>
+                    `;
+                } else if (cfg.accessory === 'cap') {
+                    accessorySVG = `
+                        <path d="M102 86 C108 62 192 62 198 86 Z" fill="#166534" stroke="#4ade80" stroke-width="2"/>
+                        <rect x="100" y="83" width="100" height="7" rx="3" fill="#052e16"/>
+                    `;
+                }
+
+                let propSVG = '';
+                if (cfg.prop === 'book') {
+                    propSVG = `<g transform="translate(205, 160)"><rect x="0" y="0" width="42" height="50" rx="4" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/><text x="21" y="30" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">歷史</text></g>`;
+                } else if (cfg.prop === 'note') {
+                    propSVG = `<g transform="translate(210, 155)"><circle cx="12" cy="36" r="8" fill="#f472b6"/><circle cx="34" cy="30" r="8" fill="#f472b6"/><path d="M18 36 L18 10 L40 4 L40 30" stroke="#f472b6" stroke-width="4" fill="none"/></g>`;
+                } else if (cfg.prop === 'wafer') {
+                    propSVG = `<g transform="translate(205, 160)"><circle cx="24" cy="24" r="22" fill="#0f172a" stroke="#22d3ee" stroke-width="2.5"/><path d="M10 16 H38 M10 24 H38 M10 32 H38 M16 10 V38 M24 10 V38 M32 10 V38" stroke="#22d3ee" stroke-width="1.2"/></g>`;
+                } else if (cfg.prop === 'flask') {
+                    propSVG = `<g transform="translate(208, 158)"><path d="M14 0 H26 V14 L38 42 H2 L14 14 Z" fill="rgba(52, 211, 153, 0.35)" stroke="#34d399" stroke-width="2.5"/><circle cx="20" cy="30" r="3" fill="#fff"/></g>`;
+                } else if (cfg.prop === 'camera') {
+                    propSVG = `<g transform="translate(204, 164)"><rect x="0" y="6" width="46" height="32" rx="6" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/><circle cx="23" cy="22" r="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/><circle cx="38" cy="12" r="2.5" fill="#ef4444"/></g>`;
+                } else if (cfg.prop === 'dna') {
+                    propSVG = `<g transform="translate(210, 156)"><path d="M8 4 Q28 16 8 28 Q28 40 8 52 M28 4 Q8 16 28 28 Q8 40 28 52" stroke="#a78bfa" stroke-width="2.8" fill="none"/></g>`;
+                } else if (cfg.prop === 'plant') {
+                    propSVG = `<g transform="translate(208, 158)"><rect x="10" y="28" width="24" height="20" rx="3" fill="#92400e"/><path d="M22 28 V12 M22 18 Q8 8 10 20 M22 16 Q36 6 34 18" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+                } else if (cfg.prop === 'rocket') {
+                    propSVG = `<g transform="translate(208, 156)"><path d="M22 2 C32 14 34 32 30 44 H14 C10 32 12 14 22 2 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="2"/><circle cx="22" cy="22" r="5" fill="#38bdf8"/></g>`;
+                } else if (cfg.prop === 'palette') {
+                    propSVG = `<g transform="translate(204, 160)"><ellipse cx="24" cy="24" rx="22" ry="18" fill="#fef3c7" stroke="#c084fc" stroke-width="2"/><circle cx="16" cy="18" r="3.5" fill="#ef4444"/><circle cx="28" cy="16" r="3.5" fill="#3b82f6"/><circle cx="32" cy="28" r="3.5" fill="#10b981"/></g>`;
+                } else if (cfg.prop === 'scan') {
+                    propSVG = `<g transform="translate(204, 158)"><rect x="0" y="0" width="44" height="48" rx="5" fill="#0f172a" stroke="#7dd3fc" stroke-width="2"/><circle cx="22" cy="24" r="12" fill="none" stroke="#38bdf8" stroke-width="2"/><line x1="10" y1="24" x2="34" y2="24" stroke="#7dd3fc" stroke-width="1.5"/></g>`;
+                } else if (cfg.prop === 'card') {
+                    propSVG = `<g transform="translate(204, 166)"><rect x="0" y="0" width="46" height="30" rx="5" fill="#1e3a8a" stroke="#fbbf24" stroke-width="2"/><rect x="6" y="8" width="10" height="7" rx="1.5" fill="#fbbf24"/></g>`;
+                } else if (cfg.prop === 'pen') {
+                    propSVG = `<g transform="translate(206, 158)"><rect x="0" y="4" width="38" height="44" rx="4" fill="#fdf2f8" stroke="#f472b6" stroke-width="2"/><line x1="8" y1="16" x2="30" y2="16" stroke="#db2777" stroke-width="2"/><line x1="8" y1="26" x2="26" y2="26" stroke="#db2777" stroke-width="2"/></g>`;
+                } else if (cfg.prop === 'chart') {
+                    propSVG = `<g transform="translate(204, 160)"><rect x="0" y="0" width="44" height="42" rx="5" fill="#0f172a" stroke="#fde047" stroke-width="2"/><polyline points="8,32 18,20 26,25 36,10" fill="none" stroke="#fde047" stroke-width="2.5"/></g>`;
+                } else {
+                    propSVG = `<g transform="translate(206, 160)"><circle cx="22" cy="22" r="14" fill="none" stroke="#818cf8" stroke-width="4" stroke-dasharray="6 4"/><circle cx="22" cy="22" r="5" fill="#818cf8"/></g>`;
+                }
+
+                return `
+                    <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="glow_${careerKey}" cx="50%" cy="45%" r="50%">
+                                <stop offset="0%" stop-color="${auraColor}" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#0b0f19" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="150" cy="120" r="115" fill="url(#glow_${careerKey})"/>
+                        ${effectSVG}
+                        ${backHair}
+                        <path d="M90 235 C94 178 122 165 150 165 C178 165 206 178 210 235 Z" fill="${cfg.outfit}" stroke="#1e293b" stroke-width="2.5"/>
+                        <polygon points="136,165 164,165 150,195" fill="#f8fafc"/>
+                        <polygon points="146,172 154,172 156,210 150,218 144,210" fill="${cfg.accent}"/>
+                        <rect x="140" y="148" width="20" height="22" rx="6" fill="#fed7aa"/>
+                        <path d="M108 105 C108 72 192 72 192 105 C192 138 174 156 150 156 C126 156 108 138 108 105 Z" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+                        <ellipse cx="122" cy="128" rx="6" ry="3.5" fill="#fb7185" opacity="0.45"/>
+                        <ellipse cx="178" cy="128" rx="6" ry="3.5" fill="#fb7185" opacity="0.45"/>
+                        ${eyesAndMouth}
+                        ${frontHair}
+                        ${accessorySVG}
+                        ${propSVG}
+                    </svg>
+                `;
+            }
+
+            // ==========================================
+            // 2. 정확한 14개 직업 & 주인공 데이터
+            // ==========================================
             const scenariosData = {
-                'history': {
+                history: {
                     title: '역사 선생님',
+                    cat: 'social',
+                    tag: '교육·금융·비즈니스',
+                    protagonist: '박종석',
+                    cardDesc: '박종석 선생님의 유쾌한 교실 이야기 및 교장 선생님 도전기',
+                    intro: {
+                        quote: '"내 이름은 박종석. 더 강해질 것이다."',
+                        desc: '활기찬 교실 속 재미있는 에피소드와 학생들과의 따뜻한 소통을 거쳐, 와우고등학교 교장 선생님에 도전하는 박종석 선생님의 9단계 이야기가 시작됩니다!'
+                    },
                     stages: [
                         {
                             step: 1,
-                            text: "[Stage 1] 조우민 학생이 수업 내용과 관련된 질문을 꼬리에 꼬리를 물고 던지며 혼자서 발언을 너무 많이 독점하고 있습니다. 진도가 꽉 막혔고 다른 학생들도 지쳐가는 상황, 어떻게 대처하시겠습니까?",
+                            mood: 'thoughtful',
+                            moodText: '상태: 수업 질문 조율',
+                            text: "[Stage 1] 조우민 학생이 수업 내용에 흥미가 폭발해 질문을 연달아 던지며 혼자 발언을 많이 하고 있습니다. 다른 친구들에게도 질문 기회를 골고루 나누어 주고 싶은 상황, 어떻게 진행할까요?",
                             choices: [
-                                { text: "1. 우민이의 열정을 공개적으로 크게 칭찬해 준 뒤, 남은 궁금증은 수업 후 교무실에 와서 마저 이야기하자고 부드럽게 끊어준다.", score: 25, feedback: "[선택 결과: +25점] 학생의 기를 살려주면서 흐름을 끊었으나, 자칫 우민이가 방어적으로 느낄 수 있어 아쉬움이 남습니다." },
-                                { text: "2. 우민이의 열정을 살려주되, 지금부터는 '질문 포스트잇'에 적어 칠판에 붙이게 하고 수업 말미에 핵심만 골라 단체 토론 주제로 전환한다.", score: 40, feedback: "[선택 결과: +40점] 최적의 판단입니다! 학생의 지적 호기심을 억누르지 않으면서 전체 수업의 주도권과 형평성을 완벽하게 지켜냈습니다." },
-                                { text: "3. 전체 학생들의 학습권 보호를 위해 단호한 어조로 발언을 즉시 제지하고, 수업 분위기를 흐리면 불이익이 있음을 엄격하게 경고한다.", score: 15, feedback: "[선택 결과: +15점] 당장 진도는 나갈 수 있겠지만, 공개적인 제지로 인해 학생이 위축되고 교실 분위기가 경직되었습니다." }
+                                { text: "우민이의 열정을 칭찬해 주면서 '질문 포스트잇'에 적어 칠판에 붙이게 하고, 수업 마무리 5분에 핵심 질문을 골라 함께 토론한다.", score: 40, feedback: "[+40점] 멋진 진행입니다! 우민이의 지적 호기심을 살려주면서 반 전체 학생들의 참여 균형까지 센스 있게 맞춰냈습니다." },
+                                { text: "우민이의 열정을 크게 칭찬한 뒤, 남은 궁금증은 쉬는 시간에 교무실로 찾아오면 자세히 알려주겠다고 안내한다.", score: 25, feedback: "[+25점] 부드럽게 진도를 이어갔지만, 수업 중에 친구들과 함께 나누면 더 좋을 질문들이 조금 아쉬웠습니다." },
+                                { text: "진도를 빨리 나가야 하므로 다음 시간까지 질문을 잠시 참아달라고 정중히 부탁한다.", score: 15, feedback: "[+15점] 진도는 제시간에 마쳤지만 학생들의 활발한 질문 열기가 살짝 가라앉았습니다." }
                             ]
                         },
                         {
                             step: 2,
-                            text: "[Stage 2] 전교 1등 이예진 학생이 선생님의 설명 방식이 다소 평이하다고 판단했는지, 반 친구들 앞에서 교과서 외의 심화 사료 해석을 불쑥 꺼내들며 기습적으로 '역사 지식 배틀'을 신청했습니다. 어떻게 응수하시겠습니까?",
+                            mood: 'smiling',
+                            moodText: '상태: 유쾌한 퀴즈 대결',
+                            text: "[Stage 2] 전교 1등 이예진 학생이 교과서 외의 심화 사료 해석을 들고 나와 선생님께 기습 '역사 퀴즈 대결'을 신청했습니다! 반 친구들이 흥미진진하게 지켜보는 상황, 어떻게 응수할까요?",
                             choices: [
-                                { text: "1. 예진이의 도전을 유쾌하게 수용하되, 교사와 학생의 대결 구도가 아닌 '학급 전체가 참여하는 모둠별 사료 추리 미션'으로 판을 크게 확장한다.", score: 40, feedback: "[선택 결과: +40점] 훌륭합니다! 예진이의 지적 갈증을 채워주면서 반 전체의 능동적 참여를 이끌어낸 모범적인 명수업 전환입니다." },
-                                { text: "2. 즉석에서 대학원 전공 수준의 심화 사료와 학계 최신 논쟁까지 인용하며 교사의 전문성과 압도적인 지식 깊이를 차갑게 보여준다.", score: 20, feedback: "[선택 결과: +20점] 실력은 증명했으나, 교사와 학생 간의 자존심 싸움으로 비치며 다른 학생들이 학습에서 소외될 위험이 있습니다." },
-                                { text: "3. '수업 시간은 개인의 지식을 과시하는 자리가 아니다'라고 원칙을 강조하며 거절하고, 방과 후 동아리 시간에 따로 질문하라고 안내한다.", score: 10, feedback: "[선택 결과: +10점] 원칙적이긴 하나, 교사가 학생의 도전을 회피한 것처럼 비쳐 신뢰도가 다소 하락할 수 있습니다." }
+                                { text: "예진이의 도전을 유쾌하게 환영하며, 교사와 학생의 1:1 대결 대신 '학급 전체가 함께 푸는 모둠별 사료 추리 퀴즈'로 확장한다.", score: 40, feedback: "[+40점] 센스 만점! 예진이의 탐구심을 인정해 주면서 학급 전체가 즐겁게 몰입하는 참여형 수업을 만들었습니다." },
+                                { text: "즉석에서 대학원 전공 수준의 심화 사료와 연도까지 막힘없이 읊어주며 선생님의 깊은 지식을 보여준다.", score: 20, feedback: "[+20점] 박학다식함을 보여주었지만, 다른 친구들에게는 다소 어려운 이야기가 되었습니다." },
+                                { text: "수업 시간에는 교과서 진도에 집중하자고 안내하며 방과 후 역사 동아리 시간에 대결하자고 약속한다.", score: 15, feedback: "[+15점] 차분한 선택이지만 현장의 즐거운 열기를 바로 살리지 못해 조금 아쉬웠습니다." }
                             ]
                         },
                         {
                             step: 3,
-                            text: "[Stage 3] 김주찬 학생이 모둠 활동 시간 동안 과제는 거들떠도 보지 않고 짝꿍에게 장난을 치며 일부러 엉뚱하고 시끄러운 소리를 내어 교실 분위기를 산만하게 만듭니다. 어떻게 지도하시겠습니까?",
+                            mood: 'thoughtful',
+                            moodText: '상태: 모둠 활동 집중 유도',
+                            text: "[Stage 3] 김주찬 학생이 모둠 활동 시간에 과제 대신 짝꿍에게 장난스러운 성대모사와 효과음을 내며 교실 분위기를 산만하게 만들고 있습니다. 어떻게 지도할까요?",
                             choices: [
-                                { text: "1. 주찬이 곁으로 조용히 다가가 눈을 맞추고 낮은 목소리로 행동을 멈추게 한 뒤, 해당 모둠의 '핵심 발표 및 시연 역할'을 즉시 맡긴다.", score: 40, feedback: "[선택 결과: +40점] 탁월한 생활지도입니다! 망신을 주지 않으면서 에너지를 긍정적인 방향으로 유도해 주찬이의 책임감을 이끌어냈습니다.", isLast: true },
-                                { text: "2. 주찬이의 엉뚱한 장난 소리를 역이용해 '방금 주찬이가 낸 소리를 당시 민중의 탄식 소리로 삼아 즉석 상황극을 해보자'며 유머러스하게 받아친다.", score: 25, feedback: "[선택 결과: +25점] 분위기를 유연하게 풀었으나, 자칫 '장난을 치면 선생님이 수업 중에 받아준다'고 오해해 다음에도 반복할 여지가 있습니다.", isLast: true },
-                                { text: "3. 수업을 일시 중지하고 반 전체가 보는 앞에서 주찬이의 돌발 행동과 공동체에 미치는 피해를 엄중히 훈육한 후 반성문을 부과한다.", score: 10, feedback: "[선택 결과: +10점] 규율은 잡히겠지만, 수업 흐름이 끊기고 학생과의 정서적 유대감이 멀어질 수 있는 강경책입니다.", isLast: true }
+                                { text: "주찬이 곁으로 다가가 다정하게 눈을 맞춘 뒤, 주찬이의 표현력을 살릴 수 있도록 해당 모둠의 '핵심 발표 및 시연 리더' 역할을 맡긴다.", score: 40, feedback: "[+40점] 탁월한 생활지도! 주찬이의 넘치는 에너지를 긍정적인 발표 열정으로 멋지게 전환했습니다." },
+                                { text: "주찬이의 효과음을 유머러스하게 받아치며 당시 역사 속 장면을 짧게 상황극으로 표현해 보자고 제안한다.", score: 25, feedback: "[+25점] 분위기는 유쾌해졌지만 모둠 과제 마무리에 시간이 조금 더 걸렸습니다." },
+                                { text: "모둠 활동이 원활히 진행되도록 주찬이에게 잠시 조용히 과제에 집중해 달라고 차분히 주의를 준다.", score: 15, feedback: "[+15점] 깔끔하게 정돈되었지만 주찬이의 흥미를 이끌어내는 데는 조금 아쉬움이 남았습니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'surprised',
+                            moodText: '상태: 예상치 못한 삑사리!',
+                            text: "[Stage 4] 역사 속 감동적인 명장면을 열정적으로 설명하던 중, 목소리가 크게 갈라지며 '삐이익~!' 하고 삑사리가 나고 말았습니다! 교실 전체가 웃음바다가 된 유쾌한 해프닝, 어떻게 넘길까요?",
+                            choices: [
+                                { text: "당황하지 않고 능청스럽게 '방금 소리는 당시 사람들의 간절한 외침을 표현한 특별 음향 효과였습니다!'라고 받아쳐 웃음을 학습 집중으로 연결한다.", score: 40, feedback: "[+40점] 최고의 순발력! 민망할 수 있는 순간을 유쾌한 명장면으로 바꾸어 학생들의 호응을 이끌어냈습니다." },
+                                { text: "멋쩍게 웃으며 물 한 모금을 마신 뒤, 목을 가다듬고 자연스럽게 다음 설명을 이어간다.", score: 25, feedback: "[+25점] 무난하고 자연스럽게 상황을 수습했습니다." },
+                                { text: "아무 일도 없었던 것처럼 진지한 표정을 유지하며 빠르게 칠판 판서를 계속한다.", score: 15, feedback: "[+15점] 학생들은 웃음을 참느라 5분 동안 필기에 집중하기 어려웠습니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'thoughtful',
+                            moodText: '상태: 지각생 생활지도',
+                            text: "[Stage 5] 수업 시작 후 15분이 지났을 때, 지각 대장 윤지후 학생이 헐레벌떡 교실 문을 열고 들어와 '선생님! 길 잃은 강아지를 도와주느라 늦었습니다!'라고 말합니다. 어떻게 지도할까요?",
+                            choices: [
+                                { text: "수업 흐름을 방해하지 않게 먼저 자리에 앉힌 뒤, 쉬는 시간에 따로 대화를 나누며 사유를 확인하고 시간 관리 약속을 함께 세운다.", score: 40, feedback: "[+40점] 베테랑 교사의 배려! 전체 수업을 지키면서도 지후가 스스로 시간 약속의 중요성을 깨닫게 도왔습니다." },
+                                { text: "반 친구들과 함께 지후의 선행 이야기를 5분 정도 나눈 뒤 수업을 계속 진행한다.", score: 20, feedback: "[+20점] 따뜻한 분위기였지만 정해진 수업 진도가 조금 밀렸습니다." },
+                                { text: "다음부터는 지각하지 않도록 일찍 출발하라고 짧게 당부하고 자리에 앉힌다.", score: 25, feedback: "[+25점] 깔끔하게 처리했지만 지후와 개별적으로 소통할 기회를 조금 놓쳤습니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'thoughtful',
+                            moodText: '상태: 독서 탐정 발견!',
+                            text: "[Stage 6] 교실을 순회하던 중, 김명관 학생이 역사 교과서 뒤에 몰래 다른 판타지 소설책을 숨겨 읽다가 선생님과 딱 눈이 마주쳤습니다! 어떻게 대처할까요?",
+                            choices: [
+                                { text: "명관이 옆에서 가볍게 책상을 톡 두드리며 미소로 신호를 보낸 뒤, 방금 배운 역사 이야기와 연결된 퀴즈를 건네 자연스럽게 수업으로 이끈다.", score: 40, feedback: "[+40점] 세심한 배려! 친구들 앞에서 무안해하지 않으면서 스스로 책을 덮고 수업에 집중하게 만들었습니다." },
+                                { text: "소설책은 쉬는 시간에 읽자고 조용히 말해 주고 교과서를 함께 펴준다.", score: 25, feedback: "[+25점] 차분하고 친절하게 학생의 행동을 바로잡아 주었습니다." },
+                                { text: "수업이 끝날 때까지 교탁에 책을 잠시 보관했다가 종례 시간에 돌려준다.", score: 15, feedback: "[+15점] 규칙은 지켰지만 학생이 조금 시무룩해졌습니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'smiling',
+                            moodText: '상태: 유쾌한 키 재기 신청!',
+                            text: "[Stage 7] 쉬는 시간, 이유나 학생이 교탁 앞으로 성큼성큼 걸어 나오더니 '선생님! 저 이번 달에 키 컸어요! 지금 제 키랑 선생님 키랑 재봐요!'라며 당당하게 키 재기를 신청합니다. 어떻게 응수할까요?",
+                            choices: [
+                                { text: "'좋아, 박종석 선생님은 도전을 피하지 않는다!'며 30초만 유쾌하게 키를 재준 뒤 '다음엔 키만큼 역사 실력도 쑥쑥 키워보자!'며 격려한다.", score: 40, feedback: "[+40점] 유쾌함과 따뜻함의 조화! 학생과의 친밀감을 높이면서 학습 동기까지 심어주었습니다." },
+                                { text: "줄자까지 가져와 반 친구들 전체의 키를 재주느라 다음 수업 시작이 조금 늦어진다.", score: 20, feedback: "[+20점] 학생들은 즐거워했지만 시간 조절이 조금 아쉬웠습니다." },
+                                { text: "선생님이 훨씬 크다며 웃으면서 유나를 자리로 돌려보낸다.", score: 25, feedback: "[+25점] 가볍게 잘 넘겼지만 함께 키를 재주었다면 더 즐거운 추억이 되었을 것입니다." }
+                            ]
+                        },
+                        {
+                            step: 8,
+                            mood: 'surprised',
+                            moodText: '상태: 학생 기분 다독이기',
+                            text: "[Stage 8] 모둠 활동 시간, 박서연 학생이 별다른 이유 없이 기분이 잔뜩 토라져 책상에 엎드린 채 뾰루퉁해 있습니다. 어떻게 마음을 풀어줄까요?",
+                            choices: [
+                                { text: "조용히 다가가 '서연아, 이유 없이 마음이 묵직한 날도 있지. 잠깐 복도 바람 쐬고 올래? 활동지는 선생님이 도와줄게'라며 따뜻하게 공감해 준다.", score: 40, feedback: "[+40점] 진심이 담긴 공감! 마음을 추스른 서연이가 고마워하며 밝은 표정으로 모둠에 합류했습니다." },
+                                { text: "서연이가 좋아하는 역사 일화를 들려주며 기분 전환을 유도한다.", score: 25, feedback: "[+25점] 세심한 배려 덕분에 서연이의 표정이 한결 부드러워졌습니다." },
+                                { text: "모둠 활동 점수에 반영되니 힘내서 참여해 보자고 격려한다.", score: 15, feedback: "[+15점] 격려하려는 의도였지만 감정이 먼저 위로받지 못해 조금 아쉬웠습니다." }
+                            ]
+                        },
+                        {
+                            step: 9,
+                            mood: 'determined',
+                            moodText: 'FINAL: 교장 선생님 승진 면접',
+                            text: "[Stage 9 - 최종 관문] 수많은 교실 에피소드를 지혜롭게 이끌며 성장한 박종석 선생님! 드디어 와우고등학교 교장 선생님 승진 최종 면접장에서 박민서 행정실장이 '와우고등학교를 어떤 학교로 만들고 싶으신가요?'라고 질문합니다!",
+                            choices: [
+                                { text: "'학생 한 명 한 명의 개성과 감정을 존중하고, 교실 속 작은 실수와 도전마저 배움의 축제로 바꾸는 활기찬 와우고등학교를 만들겠습니다!'라고 포부를 밝힌다.", score: 40, feedback: "[+40점] 만장일치 박수갈채! 박종석 선생님은 마침내 와우고등학교의 새로운 교장 선생님으로 당당히 취임했습니다!", isLast: true },
+                                { text: "'체계적인 학사 운영과 면학 분위기 조성으로 학업 성취도가 높은 학교를 만들겠습니다!'라고 강조한다.", score: 25, feedback: "[+25점] 안정적인 운영 계획이지만 학생들과의 따뜻한 소통 비전이 더해지면 더욱 완벽할 것입니다.", isLast: true },
+                                { text: "'기존의 학교 전통을 차분하게 유지하며 무난하게 운영하겠습니다.'라고 답한다.", score: 15, feedback: "[+15점] 성실함은 돋보였지만 새로운 도약을 이끌 비전이 조금 아쉬웠습니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                semicon: {
+                    title: '반도체 연구원',
+                    cat: 'science',
+                    tag: '과학·공학·의료',
+                    protagonist: '고건이',
+                    cardDesc: '고건이 연구원의 나노 공정 실험과 수율 개선 미션',
+                    intro: {
+                        quote: '"내 이름은 고건이. 나노 단위의 한계를 넘어 더 강해질 것이다."',
+                        desc: '머리카락 굵기의 수만 분의 1 세계에서 정밀함을 설계하는 고건이 연구원! 클린룸의 섬세한 관리부터 차세대 칩 개발까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'surprised',
+                            moodText: '상태: 클린룸 방진복 점검!',
+                            text: "[Stage 1] 초정밀 웨이퍼가 놓인 클린룸 입구에서 신입 연구원 '김기주'의 방진복 지퍼가 살짝 열려 있는 것을 발견했습니다! 미세먼지 하나도 중요한 상황, 어떻게 대처할까요?",
+                            choices: [
+                                { text: "잠시 출입을 멈추고 기주를 에어샤워실로 안내해 방진복을 꼼꼼히 정비하게 한 뒤, 함께 안전 수칙을 다시 확인하고 입장한다.", score: 40, feedback: "[+40점] 세심한 초기 대응! 웨이퍼 오염을 사전에 막고 기주에게도 기본 수칙의 중요성을 따뜻하게 알려주었습니다." },
+                                { text: "입구에서 지퍼를 바로 잠그게 한 뒤 먼지 제거 롤러로 옷을 닦아주고 입장한다.", score: 25, feedback: "[+25점] 빠르게 조치했지만 에어샤워 절차를 한 번 더 거치면 더욱 안전했을 것입니다." },
+                                { text: "잠깐 들어왔다 나가는 거니 조심히 움직이라고 당부하며 그대로 진행한다.", score: 15, feedback: "[+15점] 미세먼지 입자로 인해 일부 웨이퍼 재검사가 필요해졌습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'thoughtful',
+                            moodText: '상태: 수율 변화 원인 분석',
+                            text: "[Stage 2] 새로 테스트 중인 차세대 칩의 정상 작동 비율(수율)이 평소보다 낮게 나왔습니다. 공학자 '조우민'과 함께 가장 먼저 무엇을 확인할까요?",
+                            choices: [
+                                { text: "공정 단계별 온도·압력 로그 데이터와 웨이퍼 위치별 불량 패턴을 비교 분석해 어느 설비에서 오차가 생겼는지 과학적으로 찾아낸다.", score: 40, feedback: "[+40점] 정확한 데이터 분석! 특정 구간 장비의 미세한 초점 오차를 찾아내 수율을 즉각 회복시켰습니다." },
+                                { text: "최근에 교체한 부품 목록부터 하나씩 점검하며 시험 가동을 해본다.", score: 25, feedback: "[+25점] 성실한 접근이지만 전체 로그 데이터를 먼저 보면 시간을 훨씬 아낄 수 있습니다." },
+                                { text: "장비를 전체 재부팅한 뒤 다음 배치 결과를 지켜본다.", score: 15, feedback: "[+15점] 근본 원인을 찾지 못해 같은 현상이 반복되었습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'smiling',
+                            moodText: '상태: 저전력 발열 개선 회의',
+                            text: "[Stage 3] 모바일용 고성능 AI 칩의 연산 속도는 빠르지만 온도가 쉽게 올라가는 현상이 나타났습니다. 동료 '임태완'과 어떤 개선안을 낼까요?",
+                            choices: [
+                                { text: "사용하지 않는 대기 회로의 전력을 차단하는 저전력 설계를 적용하고, 열 배출 효율이 높은 신소재 구조를 결합하자고 제안한다.", score: 40, feedback: "[+40점] 발열과 배터리 효율을 동시에 잡은 아이디어! 팀 회의에서 최우수 개선안으로 채택되었습니다." },
+                                { text: "고성능 모드와 절전 모드를 상황에 따라 자동 전환하는 소프트웨어 제어를 추가한다.", score: 25, feedback: "[+25점] 실용적인 보완책이지만 하드웨어 구조 개선까지 더해지면 더욱 완벽할 것입니다." },
+                                { text: "발열을 줄이기 위해 전체 연산 속도를 조금 낮추는 방향으로 조정한다.", score: 15, feedback: "[+15점] 안정성은 높아졌지만 최고 성능 경쟁력이 조금 아쉬워졌습니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'thoughtful',
+                            moodText: '상태: 실험 결과 투명 보고',
+                            text: "[Stage 4] 밤샘 실험 끝에 목표 수치가 나왔지만, 재검증 테스트에서 미세한 오차 범위가 발견되었습니다. 보고서 마감이 다가오는 상황, 어떻게 보고할까요?",
+                            choices: [
+                                { text: "첫 번째 결과와 재검증 오차 데이터까지 투명하게 모두 기록한 뒤, 오차를 줄일 보완 실험 계획을 함께 보고한다.", score: 40, feedback: "[+40점] 과학자의 정직함! 투명한 데이터 공유 덕분에 후속 공정에서 발생할 수 있는 오류를 미리 예방했습니다." },
+                                { text: "오차 원인을 먼저 파악한 뒤 보고서 제출 기한을 하루 연장 요청한다.", score: 25, feedback: "[+25점] 신중한 태도이지만 현재까지의 데이터를 먼저 공유하면 팀 일정 조율에 더 도움이 됩니다." },
+                                { text: "평균값만 대표 수치로 적어 보고서를 먼저 제출한다.", score: 15, feedback: "[+15점] 세부 편차 정보가 빠져 후속 팀이 추가 확인을 해야 했습니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'smiling',
+                            moodText: '상태: 고객사 기술 시연회',
+                            text: "[Stage 5] 마케터 '박서연'과 비전공자 파트너사 앞에서 신형 칩의 성능을 소개하는 날! 어떻게 발표하면 가장 효과적일까요?",
+                            choices: [
+                                { text: "복잡한 회로도 대신 기존 칩과 신형 칩이 동시에 초고화질 영상을 처리하는 속도 비교 시연과 쉬운 비유를 곁들여 설명한다.", score: 40, feedback: "[+40점] 한눈에 와닿는 명쾌한 시연! 참석자 모두가 기술의 가치를 직관적으로 이해했습니다." },
+                                { text: "핵심 성능 그래프 위주로 깔끔하게 요약한 프레젠테이션을 진행한다.", score: 25, feedback: "[+25점] 깔끔한 발표였지만 직접 눈으로 보는 라이브 시연이 더해졌다면 더 인상적이었을 것입니다." },
+                                { text: "전문 공학 용어와 수식을 중심으로 기술의 정밀함을 상세히 설명한다.", score: 15, feedback: "[+15점] 비전공자 참석자들이 핵심 장점을 파악하는 데 조금 어려움을 겪었습니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'thoughtful',
+                            moodText: '상태: 친환경 공정 아이디어',
+                            text: "[Stage 6] 반도체 제조 과정에서 사용하는 물과 에너지를 절감하는 친환경 공정 아이디어 제안회가 열렸습니다.",
+                            choices: [
+                                { text: "공정에 사용된 초순수를 정화해 재순환시키는 시스템과 유휴 설비 자동 절전 알고리즘 도입을 제안한다.", score: 40, feedback: "[+40점] 환경 보호와 에너지 효율을 동시에 달성한 아이디어로 우수 제안을 수상했습니다!" },
+                                { text: "공장 내 조명과 냉난방 에너지를 절약하는 캠페인부터 시작하자고 제안한다.", score: 25, feedback: "[+25점] 좋은 출발이지만 핵심 제조 설비의 에너지 절감 방안까지 포함하면 더 큰 효과를 낼 수 있습니다." },
+                                { text: "기존 공정 유지가 가장 안전하므로 변화에 신중하자는 의견을 낸다.", score: 15, feedback: "[+15점] 안정적이지만 지속 가능한 기술 혁신에는 조금 보수적인 선택이었습니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 차세대 AI 칩 개발 완료',
+                            text: "[Stage 7] 꾸준한 연구 끝에 고건이 연구원 팀이 설계한 차세대 AI 반도체가 성공적으로 완성되었습니다! 동료들에게 전할 한마디는?",
+                            choices: [
+                                { text: "'보이지 않는 나노 단위의 작은 정성이 모여 세상을 편리하게 만드는 큰 기술이 됩니다. 함께 땀 흘려준 동료 여러분 덕분입니다!'", score: 40, feedback: "[+40점] 기술력과 팀워크를 모두 갖춘 최고의 반도체 연구원으로 빛났습니다!", isLast: true },
+                                { text: "'긴 실험 과정을 무사히 마쳐서 정말 다행입니다. 모두 고생 많으셨습니다!'", score: 25, feedback: "[+25점] 따뜻하고 진솔한 인사였습니다.", isLast: true },
+                                { text: "'다음 프로젝트에서도 좋은 성과가 나오길 기대하겠습니다.'", score: 15, feedback: "[+15점] 무난하지만 성취의 기쁨을 조금 더 나누었으면 좋았을 것입니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                pharma: {
+                    title: '제약회사 연구원',
+                    cat: 'science',
+                    tag: '과학·공학·의료',
+                    protagonist: '이예진',
+                    cardDesc: '이예진 연구원의 신약 개발과 연구실 협업 스토리',
+                    intro: {
+                        quote: '"내 이름은 이예진. 기적의 신약으로 더 강해질 것이다."',
+                        desc: '수많은 실험과 정밀한 검증을 거쳐 건강을 지키는 치료제를 만드는 이예진 연구원! 안전성 검증부터 환자를 배려하는 제형 개발까지 7단계 여정을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'thoughtful',
+                            moodText: '상태: 후보 물질 효능·안전 검증',
+                            text: "[Stage 1] 수많은 후보 물질 중 효과가 뛰어난 물질을 찾았지만, 일부 실험군에서 가벼운 졸음 반응이 관찰되었습니다. 생명공학 연구원 '박세영'과 어떤 결정을 내릴까요?",
+                            choices: [
+                                { text: "졸음 반응 데이터를 투명하게 기록하고, 약효는 유지하면서 졸음을 유발하는 성분만 미세 조정해 개선하는 추가 연구를 진행한다.", score: 40, feedback: "[+40점] 완벽한 연구 태도! 안전성과 효능을 모두 잡은 우수한 후보 물질을 도출해 냈습니다." },
+                                { text: "복용 안내문에 졸음 주의 문구를 넣는 조건으로 다음 단계 검토를 진행한다.", score: 25, feedback: "[+25점] 현실적인 대안이지만 성분 개선을 먼저 시도해 보면 환자의 편의가 훨씬 높아집니다." },
+                                { text: "작은 부작용도 없어야 하므로 해당 후보 물질 연구를 즉시 중단한다.", score: 15, feedback: "[+15점] 신중했지만 개선 가능한 귀중한 연구 자산을 조금 일찍 포기했습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'smiling',
+                            moodText: '상태: 어린이 맞춤 제형 개발',
+                            text: "[Stage 2] 어린이용 해열제 신약을 개발 중인데, 맛이 너무 써서 아이들이 먹기 힘들어한다는 의견이 들어왔습니다. 어떻게 개선할까요?",
+                            choices: [
+                                { text: "약효 흡수를 방해하지 않으면서 쓴맛을 감싸는 천연 과일향 코팅 기술을 적용하고, 삼키기 편한 시럽 형태로 개선한다.", score: 40, feedback: "[+40점] 아이들도 거부감 없이 잘 복용하는 착한 의약품 탄생! 부모님들과 소아과 의사들의 호평을 받았습니다." },
+                                { text: "물과 함께 빠르게 삼킬 수 있도록 알약 크기를 아주 작게 줄인다.", score: 25, feedback: "[+25점] 좋은 시도지만 어린아이들에게는 맛과 시럽 제형 개선이 더욱 효과적입니다." },
+                                { text: "약효가 가장 중요하므로 맛은 그대로 두고 복용법 안내를 강화한다.", score: 15, feedback: "[+15점] 아이들이 약을 거부해 실제 복용률이 떨어질 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'surprised',
+                            moodText: '상태: 시약 보관 온도 점검!',
+                            text: "[Stage 3] 주말 동안 연구실 냉장고 센서에 일시적인 오차가 생겨, 정밀하게 온도를 유지해야 하는 시약 일부의 온도가 기준보다 살짝 올라간 것을 발견했습니다!",
+                            choices: [
+                                { text: "아깝더라도 해당 시약은 즉시 사용을 보류하고 새 시약으로 교체해 실험의 정확도를 지키며, 이중 온도 알림 시스템을 구축한다.", score: 40, feedback: "[+40점] 철저한 품질 관리 정신! 변질 가능성을 원천 차단해 신뢰도 높은 연구 결과를 지켜냈습니다." },
+                                { text: "시약의 성분 변질 여부를 먼저 정밀 분석 장비로 검사한 뒤 사용 여부를 결정한다.", score: 25, feedback: "[+25점] 과학적인 접근이지만 검사 시간 동안 전체 일정이 조금 지연되었습니다." },
+                                { text: "온도 차이가 크지 않으니 예비 실험용으로만 제한적으로 사용한다.", score: 15, feedback: "[+15점] 예비 실험이라도 정확한 기준 시약을 쓰는 것이 데이터 신뢰에 유리합니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'thoughtful',
+                            moodText: '상태: 정확한 효능 정보 전달',
+                            text: "[Stage 4] 신제품 건강기능식품 출시를 앞두고 마케터 '박서연'이 '이 제품 하나면 모든 피로가 사라진다고 표현해도 될까요?'라고 문의해 왔습니다.",
+                            choices: [
+                                { text: "임상 시험으로 입증된 정확한 기능성 범위만 표기하도록 안내하고, 소비자가 신뢰할 수 있는 과학적 근거 문구를 직접 작성해 전달한다.", score: 40, feedback: "[+40점] 과학자의 책임감! 과장 표현을 바로잡고 소비자에게 정확한 정보를 전달해 브랜드 신뢰를 높였습니다." },
+                                { text: "과장 표현 대신 '피로 개선에 도움을 줄 수 있음'이라는 표준 문구만 사용하도록 수정한다.", score: 25, feedback: "[+25점] 규정을 잘 지켰지만 연구 배경 설명을 더해 주면 소비자 이해가 더욱 높아집니다." },
+                                { text: "홍보팀의 표현 방향을 존중하되 작은 글씨로 개인차가 있다는 문구만 추가한다.", score: 15, feedback: "[+15점] 처음부터 명확하고 과장 없는 표현을 쓰는 것이 가장 바람직합니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'smiling',
+                            moodText: '상태: 희귀질환 치료제 협력',
+                            text: "[Stage 5] 환자 수가 적어 개발이 쉽지 않은 희귀질환 치료제 공동 연구 제안이 들어왔습니다. 어떻게 참여할까요?",
+                            choices: [
+                                { text: "소수의 환자라도 건강을 되찾도록 돕는 것이 제약 연구의 중요한 사명이므로, 국가 연구 지원 사업 및 대학 병원과 협력해 개발을 추진한다.", score: 40, feedback: "[+40점] 환자와 가족들에게 희망을 선물한 뜻깊은 결정! 학계와 사회의 큰 응원을 받았습니다." },
+                                { text: "기초 데이터 분석 단계부터 참여해 실현 가능성을 단계별로 검토한다.", score: 25, feedback: "[+25점] 신중하고 체계적인 접근으로 연구의 토대를 다졌습니다." },
+                                { text: "현재 진행 중인 일반 의약품 연구를 먼저 마친 뒤 여유가 생기면 검토한다.", score: 15, feedback: "[+15점] 안정적이지만 희귀질환 연구의 시급성을 조금 더 고려했으면 좋았을 것입니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'thoughtful',
+                            moodText: '상태: 신약 허가 보완 자료 준비',
+                            text: "[Stage 6] 신약 심사위원회에서 장기 복용 시의 안전성 추적 관찰 계획을 추가로 보완해 달라고 요청했습니다. 어떻게 대응할까요?",
+                            choices: [
+                                { text: "심사위원의 의견을 겸허히 수용해 추가 추적 관찰 데이터와 체계적인 안전 관리 계획을 꼼꼼히 보완해 제출한다.", score: 40, feedback: "[+40점] 빈틈없는 보완 자료에 심사위원회가 만장일치로 최종 허가를 승인했습니다!" },
+                                { text: "기존 실험 데이터 중 장기 관찰과 관련된 수치를 재정리해 요약본을 제출한다.", score: 25, feedback: "[+25점] 성실히 대응했지만 새로운 보완 계획을 함께 제시하면 더욱 신뢰를 줄 수 있습니다." },
+                                { text: "현행 기준으로도 충분하다는 의견서를 먼저 보내 설득을 시도한다.", score: 15, feedback: "[+15점] 안전성 검증은 보수적으로 접근할수록 환자에게 이롭습니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 새로운 치료제 출시일',
+                            text: "[Stage 7] 수년간의 연구 끝에 개발한 신약이 마침내 병원에 공급되어 많은 환자들에게 도움을 주게 되었습니다! 이예진 연구원의 소감은?",
+                            choices: [
+                                { text: "'제가 만든 작은 알약 하나가 누군가의 건강한 내일을 지키는 희망이 되어 기쁩니다. 앞으로도 생명을 향한 연구를 계속 이어가겠습니다!'", score: 40, feedback: "[+40점] 인류의 건강과 생명을 지키는 최고의 바이오 연구원으로 빛났습니다!", isLast: true },
+                                { text: "'함께 밤낮으로 실험실을 지켜준 동료 연구원들에게 모든 영광을 돌립니다.'", score: 25, feedback: "[+25점] 동료애가 느껴지는 따뜻한 소감이었습니다.", isLast: true },
+                                { text: "'긴 검증 과정을 무사히 통과해서 마음이 놓입니다.'", score: 15, feedback: "[+15점] 솔직하지만 연구자로서의 비전이 조금 더 담겼으면 좋았을 것입니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                creator: {
+                    title: '영상 콘텐츠 제작자',
+                    cat: 'creative',
+                    tag: '예술·미디어·문학',
+                    protagonist: '김지민',
+                    cardDesc: '김지민 제작자의 트렌디한 기획, 촬영, 편집 크리에이티브 미션',
+                    intro: {
+                        quote: '"내 이름은 김지민. 세상을 사로잡는 영상으로 더 강해질 것이다."',
+                        desc: '카메라 렌즈 너머의 이야기를 감각적인 컷과 스토리로 엮어내는 영상 콘텐츠 제작자 김지민! 야외 로케이션 촬영부터 100만 조회수 기획까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'surprised',
+                            moodText: '상태: 야외 촬영 중 갑작스런 소나기!',
+                            text: "[Stage 1] 야외 브이로그 및 다큐 촬영 당일, 갑자기 소나기가 내리기 시작했습니다! 출연자 '박서연'과 스태프들이 우산을 쓰고 대기하는 상황, 어떻게 대처할까요?",
+                            choices: [
+                                { text: "장비를 방수 커버로 안전하게 보호한 뒤, 비 오는 날만의 감성과 실내 카페 인터뷰를 결합한 '비 오는 날 스페셜 에피소드'로 즉석 재구성한다.", score: 40, feedback: "[+40점] 위기를 콘텐츠 매력으로 바꾼 천재적 순발력! 오히려 시청자들이 가장 좋아하는 명장면이 탄생했습니다!" },
+                                { text: "비가 그칠 때까지 1시간 정도 대기하며 실내에서 촬영할 수 있는 컷들을 먼저 찍는다.", score: 25, feedback: "[+25점] 차분한 대처였지만 비 오는 분위기 자체를 활용했으면 더 입체적인 영상이 되었을 것입니다." },
+                                { text: "안전이 최우선이므로 촬영을 다음 주 맑은 날로 전면 연기한다.", score: 15, feedback: "[+15점] 안전은 지켰지만 업로드 일정이 일주일 미뤄졌습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'thoughtful',
+                            moodText: '상태: 초상권 및 저작권 사전 확인',
+                            text: "[Stage 2] 활기찬 전통시장 탐방 영상을 편집하던 중, 배경에 지나가던 상인분들과 시민들의 얼굴이 선명하게 찍힌 장면을 발견했습니다. 어떻게 처리할까요?",
+                            choices: [
+                                { text: "인터뷰에 동의해 주신 상인분 외에 일반 시민들의 얼굴은 꼼꼼히 모자이크(블러) 처리하고, 배경 음악도 정식 라이선스 음원만 사용한다.", score: 40, feedback: "[+40점] 타인의 권리를 존중하는 프로페셔널한 제작 윤리! 모두가 마음 편히 즐길 수 있는 클린 콘텐츠를 완성했습니다!" },
+                                { text: "클로즈업된 행인만 모자이크 처리하고 멀리 지나간 사람들은 그대로 둔다.", score: 25, feedback: "[+25점] 기본 배려는 했지만 식별 가능한 모든 일반인을 보호해 주는 것이 더욱 안전합니다." },
+                                { text: "공공장소에서 찍힌 자연스러운 풍경이므로 그대로 업로드한다.", score: 15, feedback: "[+15점] 초상권 보호를 위해 영상 업로드 전 반드시 비식별 처리를 하는 것이 원칙입니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'smiling',
+                            moodText: '상태: 초반 5초 시선 집중 편집!',
+                            text: "[Stage 3] 유익한 정보 영상인데 시청자들이 초반 10초 만에 다른 영상으로 넘어가는 비율이 높게 나타났습니다. 편집 방향을 어떻게 바꿀까요?",
+                            choices: [
+                                { text: "긴 인사말을 줄이고 영상의 가장 흥미로운 하이라이트 장면과 핵심 질문을 맨 앞 5초에 배치해 호기심을 확 끌어당긴다.", score: 40, feedback: "[+40점] 시청 지속 시간이 2배 이상 급상승! 알고리즘의 선택을 받아 조회수가 폭발했습니다!" },
+                                { text: "자막 디자인을 더 화려하게 키우고 효과음을 중간중간 추가한다.", score: 25, feedback: "[+25점] 시인성은 좋아졌지만 오프닝 구성 자체를 압축하면 효과가 훨씬 커집니다." },
+                                { text: "영상 전체 길이를 절반으로 줄여서 빠르게 요약본으로 올린다.", score: 15, feedback: "[+15점] 속도는 빨라졌지만 본편의 깊이 있는 재미가 조금 줄어들었습니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'thoughtful',
+                            moodText: '상태: 정확한 팩트 체크 자막!',
+                            text: "[Stage 4] 과학 상식 콘텐츠를 제작하면서 농업연구사 '김기주'와 공학자 '조우민'의 자문을 받았습니다. 자막을 넣을 때 가장 신경 써야 할 부분은?",
+                            choices: [
+                                { text: "자문받은 전문 내용을 시청자가 이해하기 쉬운 비유로 풀어쓰되, 사실과 다른 과장 자막이 들어가지 않도록 교차 검증한다.", score: 40, feedback: "[+40점] 재미와 정확성을 모두 잡은 웰메이드 콘텐츠! 교육 채널에서도 추천 영상으로 선정되었습니다!" },
+                                { text: "자문 내용을 그대로 하단 참고 자막에 상세히 적어 신뢰도를 높인다.", score: 25, feedback: "[+25점] 정확하지만 조금 더 쉬운 시각 자료를 곁들이면 대중성이 더욱 높아집니다." },
+                                { text: "재미를 위해 자극적인 추측성 문구를 썸네일 제목에 넣는다.", score: 15, feedback: "[+15점] 초기 클릭은 유도할 수 있지만 채널의 장기적인 신뢰도가 떨어질 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'smiling',
+                            moodText: '상태: 디자이너와 썸네일 협업',
+                            text: "[Stage 5] 디자이너 '최민선'과 함께 새 시리즈의 대표 썸네일과 채널 브랜딩을 논의하고 있습니다. 어떤 방향이 좋을까요?",
+                            choices: [
+                                { text: "작은 스마트폰 화면에서도 한눈에 들어오도록 핵심 인물 표정과 3단어 이내의 직관적인 키워드, 일관된 포인트 컬러를 적용한다.", score: 40, feedback: "[+40점] 시선을 단번에 사로잡는 황금 썸네일 완성! 클릭률이 대폭 상승했습니다!" },
+                                { text: "영상의 모든 내용을 설명하기 위해 썸네일에 텍스트와 사진을 가득 채운다.", score: 15, feedback: "[+15점] 모바일 화면에서는 글씨가 너무 작아져 오히려 시선이 분산됩니다." },
+                                { text: "깔끔한 배경 사진 한 장만 올려 감성적인 분위기를 강조한다.", score: 25, feedback: "[+25점] 예쁘지만 어떤 주제의 영상인지 한눈에 알 수 있는 키워드가 있으면 더욱 좋습니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'surprised',
+                            moodText: '상태: 악성 댓글 대신 건설적 소통',
+                            text: "[Stage 6] 업로드한 영상에 편집 속도가 조금 빨랐다는 의견과 일부 무분별한 비난 댓글이 달렸습니다. 채널 운영자로서 어떻게 대응할까요?",
+                            choices: [
+                                { text: "편집 속도에 대한 건설적인 피드백에는 감사 답글을 달아 다음 영상에 반영하고, 근거 없는 비난에는 감정적으로 맞서지 않고 차분히 필터링한다.", score: 40, feedback: "[+40점] 성숙한 소통 태도! 건강한 팬덤 문화가 자리 잡으며 구독자들의 응원이 쏟아졌습니다!" },
+                                { text: "모든 댓글에 일일이 해명 답글을 달며 이유를 설명한다.", score: 20, feedback: "[+20점] 성실하지만 소모적인 논쟁에 에너지를 뺏길 수 있습니다." },
+                                { text: "댓글창을 아예 닫아버리고 다음 영상 제작에만 집중한다.", score: 15, feedback: "[+15점] 좋은 의견을 주는 팬들과의 소통 창구까지 닫혀 조금 아쉬웠습니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 청소년 미디어 페스티벌 대상',
+                            text: "[Stage 7] 김지민 제작자가 연출한 청소년 진로 다큐멘터리가 미디어 페스티벌 대상을 수상했습니다! 수상 소감으로 전할 메시지는?",
+                            choices: [
+                                { text: "'카메라에 담은 것은 화려한 기술이 아니라 우리 이웃과 친구들의 진심이었습니다. 앞으로도 세상에 따뜻한 울림을 주는 영상을 만들겠습니다!'", score: 40, feedback: "[+40점] 관객과 심사위원 모두가 기립박수를 보낸 최고의 영상 크리에이터로 빛났습니다!", isLast: true },
+                                { text: "'밤새 편집을 도와준 팀원들과 출연해 준 친구들에게 고마움을 전합니다.'", score: 25, feedback: "[+25점] 동료애가 느껴지는 따뜻한 소감이었습니다.", isLast: true },
+                                { text: "'더 좋은 장비로 다음 작품도 열심히 촬영해 보겠습니다.'", score: 15, feedback: "[+15점] 열정은 좋지만 영상에 담고 싶은 가치관이 조금 더 들렸으면 좋았을 것입니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                biotech: {
+                    title: '생명공학 연구원',
+                    cat: 'science',
+                    tag: '과학·공학·의료',
+                    protagonist: '박세영',
+                    cardDesc: '박세영 연구원의 친환경 바이오 신소재와 유전자 탐구 미션',
+                    intro: {
+                        quote: '"내 이름은 박세영. 생명의 비밀을 밝혀내며 더 강해질 것이다."',
+                        desc: '세포와 미생물의 놀라운 원리를 탐구해 인류와 지구를 지키는 생명공학 연구원 박세영! 바이오 플라스틱 개발부터 실험실 안전까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'smiling',
+                            moodText: '상태: 친환경 바이오 플라스틱 배양',
+                            text: "[Stage 1] 미생물을 이용해 자연에서 생분해되는 친환경 바이오 플라스틱 소재를 연구 중입니다! 배양 효율을 높이기 위해 어떤 조건을 탐색할까요?",
+                            choices: [
+                                { text: "온도·영양분·산소 농도를 변수별로 나누어 대조군과 실험군을 체계적으로 비교하고, 가장 안정적인 배양 조건을 데이터로 도출한다.", score: 40, feedback: "[+40점] 과학적 탐구 설계의 정석! 기존보다 2배 빠르게 분해되는 친환경 소재 배양에 성공했습니다!" },
+                                { text: "가장 온도가 높은 배양기에 모든 샘플을 넣어 빠른 반응을 지켜본다.", score: 20, feedback: "[+20점] 온도가 너무 높으면 미생물 활동이 오히려 둔해질 수 있어 변수 통제가 중요합니다." },
+                                { text: "기존 논문 수치 한 가지만 그대로 따라 해 결과를 기다린다.", score: 25, feedback: "[+25점] 안정적이지만 새로운 조건 탐색을 병행하면 더 좋은 발견을 할 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'surprised',
+                            moodText: '상태: 실험실 안전과 멸균 원칙!',
+                            text: "[Stage 2] 세포 배양 실험을 마친 뒤 사용한 배지와 기구를 정리하는 시간, 후배 연구원이 일반 쓰레기통에 버리려 하고 있습니다! 어떻게 안내할까요?",
+                            choices: [
+                                { text: "생물학적 실험 폐기물은 반드시 전용 수거함에 분리한 뒤 고압증기멸균(오토클레이브) 처리를 거쳐 안전하게 폐기해야 함을 친절히 지도한다.", score: 40, feedback: "[+40점] 철저한 바이오 안전 의식! 실험실과 외부 환경을 모두 지키는 모범 연구원의 모습을 보여주었습니다!" },
+                                { text: "소독용 알코올을 뿌린 뒤 일반 봉투에 이중으로 묶어서 버리게 한다.", score: 15, feedback: "[+15점] 배양 샘플은 반드시 전용 멸균 절차를 거쳐야 안전합니다." },
+                                { text: "세영이가 대신 전용 수거함에 넣고 다음엔 주의하라고 짧게 말한다.", score: 25, feedback: "[+25점] 정리는 잘했지만 왜 멸균이 필요한지 원리를 알려주면 후배가 스스로 실천할 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'thoughtful',
+                            moodText: '상태: 생명윤리 위원회 심의 준비',
+                            text: "[Stage 3] 새로운 유전자 분석 연구를 시작하기 전, 연구의 윤리성과 안전성을 검토받는 기관생명윤리위원회(IRB) 심의를 준비하고 있습니다.",
+                            choices: [
+                                { text: "연구 참여자의 개인정보 비식별 보호 대책과 연구의 공익적 목적, 안전 관리 계획을 투명하고 성실하게 작성해 심의를 받는다.", score: 40, feedback: "[+40점] 과학 기술과 생명윤리의 조화! 심의위원회의 높은 신뢰를 받으며 연구 승인을 획득했습니다!" },
+                                { text: "실험 기술의 우수성을 중심으로 요약본을 작성해 제출한다.", score: 25, feedback: "[+25점] 기술 설명도 중요하지만 참여자 보호와 윤리 기준을 충실히 담는 것이 핵심입니다." },
+                                { text: "기초 연구 단계이므로 심의 절차를 간소화해 달라고 요청한다.", score: 15, feedback: "[+15점] 생명공학에서는 작은 기초 연구라도 윤리적 검증을 철저히 거치는 것이 원칙입니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'smiling',
+                            moodText: '상태: 농업연구사와 내병성 작물 협업',
+                            text: "[Stage 4] 농업연구사 '김기주'와 손잡고 기후 변화에도 잘 자라는 친환경 작물 품종을 공동 연구하게 되었습니다! 어떤 시너지를 낼까요?",
+                            choices: [
+                                { text: "세영의 유전자 마커 분석 기술과 기주의 현장 재배 데이터를 결합해, 가뭄에 강하고 영양가가 풍부한 건강한 종자를 선별한다.", score: 40, feedback: "[+40점] 실험실과 농장의 완벽한 콜라보! 미래 식량 문제를 해결할 혁신적 연구 성과를 거두었습니다!" },
+                                { text: "실험실 안에서 수경재배 테스트만 반복하며 데이터를 축적한다.", score: 25, feedback: "[+25점] 정밀한 데이터는 얻었지만 실제 농장 환경 데이터와 결합하면 더욱 실용적입니다." },
+                                { text: "각자 분야만 따로 연구한 뒤 마지막에 보고서만 합친다.", score: 15, feedback: "[+15점] 중간 과정부터 데이터를 공유하면 시행착오를 크게 줄일 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'thoughtful',
+                            moodText: '상태: 예상 밖의 실험 결과 해석',
+                            text: "[Stage 5] 가설과 전혀 다른 색깔의 배양 반응이 나타났습니다! 실패한 실험처럼 보이는 상황, 어떻게 접근할까요?",
+                            choices: [
+                                { text: "결과를 버리지 않고 왜 이런 반응이 일어났는지 성분을 정밀 분석해, 오히려 기존보다 항산화 효과가 뛰어난 새로운 유용 물질을 발견한다.", score: 40, feedback: "[+40점] 페니실린의 발견처럼 우연한 차이를 놓치지 않은 과학자의 통찰력! 학술지에 주목받는 발견을 이루어냈습니다!" },
+                                { text: "실험 과정에 오염이 있었는지 기록을 되짚어 본 뒤 처음부터 재실험한다.", score: 25, feedback: "[+25점] 꼼꼼한 검증 태도이지만 특이 현상의 원인을 먼저 분석해 보면 뜻밖의 보물을 찾을 수 있습니다." },
+                                { text: "가설과 맞지 않으므로 실험 노트에 '실패'로 적고 다른 주제로 넘어간다.", score: 15, feedback: "[+15점] 과학에서는 예상 밖의 데이터가 가장 큰 발견의 실마리가 되기도 합니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'smiling',
+                            moodText: '상태: 대중을 위한 쉬운 과학 강연',
+                            text: "[Stage 6] 과학 박람회에서 청소년들에게 '우리 몸속 유익균과 마이크로바이옴'을 주제로 체험 부스를 운영하게 되었습니다.",
+                            choices: [
+                                { text: "현미경으로 유산균을 직접 관찰하게 하고, 발효 식품 속 미생물의 역할을 재미있는 퀴즈로 풀어내어 학생들의 호기심을 깨운다.", score: 40, feedback: "[+40점] 부스 앞에 긴 줄이 설 만큼 대인기! 많은 학생들에게 생명과학의 매력을 전파했습니다!" },
+                                { text: "미생물 분류표 포스터를 전시하고 설명 팸플릿을 나누어 준다.", score: 25, feedback: "[+25점] 유익한 자료였지만 직접 현미경으로 보고 만지는 체험이 더해지면 훨씬 기억에 남습니다." },
+                                { text: "대학 전공 수준의 생화학 반응식을 칠판에 적으며 강의한다.", score: 15, feedback: "[+15점] 학생들 눈높이에 맞춘 체험 활동이 조금 더 필요했습니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 미래 바이오 인재상 수상',
+                            text: "[Stage 7] 친환경 바이오 연구 공로로 '차세대 생명과학 인재상'을 수상했습니다! 박세영 연구원의 앞으로의 다짐은?",
+                            choices: [
+                                { text: "'생명을 존중하는 윤리적 과학을 바탕으로, 자연과 인간이 함께 건강하게 공존하는 따뜻한 바이오 기술을 만들어 가겠습니다!'", score: 40, feedback: "[+40점] 지성과 생명 존중의 마음을 모두 갖춘 최고의 생명공학 연구원으로 빛났습니다!", isLast: true },
+                                { text: "'함께 실험실을 지켜준 동료 연구원들과 지도 교수님께 감사드립니다.'", score: 25, feedback: "[+25점] 겸손하고 따뜻한 수상 소감이었습니다.", isLast: true },
+                                { text: "'앞으로 더 많은 논문을 발표하여 연구 성과를 높여가겠습니다.'", score: 15, feedback: "[+15점] 학구적인 열정은 좋지만 연구가 세상에 줄 따뜻한 가치가 함께 담기면 더욱 멋집니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                agri: {
+                    title: '농업연구사',
+                    cat: 'science',
+                    tag: '과학·공학·의료',
+                    protagonist: '김기주',
+                    cardDesc: '김기주 연구사의 스마트팜 첨단 농업과 신품종 육성 스토리',
+                    intro: {
+                        quote: '"내 이름은 김기주. 미래의 스마트 농업으로 더 강해질 것이다."',
+                        desc: '데이터와 애정으로 땅을 일구고 기후 위기 시대의 먹거리를 지키는 스마트 농업연구사 김기주! AI 스마트팜 제어부터 달콤한 신품종 개발까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'surprised',
+                            moodText: '상태: 스마트팜 온실 센서 알림!',
+                            text: "[Stage 1] 한여름 폭염 속, 스마트팜 딸기 육묘장 내부 온도가 적정 기준보다 빠르게 올라가고 있다는 스마트폰 알림이 울렸습니다! 어떻게 제어할까요?",
+                            choices: [
+                                { text: "원격으로 차광막과 천창 환기팬, 미세 안개 분무(포그) 시스템을 연동 가동해 온도를 서서히 낮추고 현장에 나가 생육 상태를 확인한다.", score: 40, feedback: "[+40점] ICT 스마트팜 기술과 현장 확인의 완벽한 조화! 모종을 하나도 상하지 않게 지켜냈습니다!" },
+                                { text: "최대 냉방 에어컨을 즉시 가동해 온도를 한 번에 급격히 떨어뜨린다.", score: 20, feedback: "[+20점] 급격한 온도 변화는 식물에 스트레스를 줄 수 있어 차광과 환기를 병행하는 것이 좋습니다." },
+                                { text: "해가 지면 온도가 내려갈 것이므로 저녁까지 지켜본다.", score: 15, feedback: "[+15점] 한낮 고온을 제때 식혀주지 않으면 잎이 시들 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'smiling',
+                            moodText: '상태: 아삭하고 달콤한 신품종 사과 육성',
+                            text: "[Stage 2] 저장성이 뛰어나고 당도가 높은 새로운 국산 사과 품종을 개발 중입니다. 농가 보급 전 가장 중요하게 검증할 요소는?",
+                            choices: [
+                                { text: "당도와 식감뿐만 아니라 병해충 저항성, 지역별 토양 적응력, 수확량까지 다년간 시험 재배해 농민들이 안정적으로 키울 수 있는지 확인한다.", score: 40, feedback: "[+40점] 소비자와 농민 모두를 만족시킨 황금 신품종 탄생! 전국 농가에서 보급 요청이 쇄도했습니다!" },
+                                { text: "블라인드 맛 테스트를 열어 당도가 가장 높은 계통 하나를 바로 선정한다.", score: 25, feedback: "[+25점] 맛도 중요하지만 실제 농가에서 기르기 튼튼한지 재배 안정성을 함께 봐야 합니다." },
+                                { text: "색깔이 가장 빨갛고 예쁜 품종을 우선적으로 선발한다.", score: 15, feedback: "[+15점] 외관만큼이나 맛과 병해충에 강한 생명력이 중요합니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'thoughtful',
+                            moodText: '상태: 토양 영양 균형 진단',
+                            text: "[Stage 3] 지역 농민 '박준수' 씨가 '올해는 비료를 평소보다 많이 주었는데도 작물 잎 끝이 노랗게 변해요'라며 상담을 요청했습니다. 어떻게 진단할까요?",
+                            choices: [
+                                { text: "토양 시료를 채취해 산도(pH)와 염류 농도를 정밀 분석한 뒤, 과잉 비료로 인한 영양 흡수 방해임을 설명하고 맞춤형 유기질 처방을 내려준다.", score: 40, feedback: "[+40점] 과학적 토양 진단으로 과잉 비료 문제를 해결하고 건강한 땅을 되살렸습니다!" },
+                                { text: "잎에 직접 뿌리는 영양제를 추천해 증상을 완화해 준다.", score: 25, feedback: "[+25점] 임시 도움은 되지만 토양 성분 분석을 통해 근본 원인을 교정해 주면 훨씬 좋습니다." },
+                                { text: "비료 양을 더 늘려서 영양분을 보충해 보라고 안내한다.", score: 15, feedback: "[+15점] 이미 비료가 과다한 상태에서는 오히려 뿌리 흡수가 더 어려워집니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'smiling',
+                            moodText: '상태: 천적 곤충 활용한 친환경 방제',
+                            text: "[Stage 4] 농약을 최소화하면서 온실 속 진딧물을 효과적으로 관리할 수 있는 친환경 농법을 연구 중입니다. 어떤 방법을 적용할까요?",
+                            choices: [
+                                { text: "진딧물의 천적인 무당벌레와 풀잠자리를 온실에 방사하는 생물학적 방제와 황색 끈끈이 트랩을 함께 활용해 생태 균형을 맞춘다.", score: 40, feedback: "[+40점] 농약 걱정 없는 깨끗한 친환경 농산물 생산 성공! 소비자 신뢰가 크게 높아졌습니다!" },
+                                { text: "허용 기준치 이내의 저독성 약제를 주기적으로 살포한다.", score: 25, feedback: "[+25점] 안전 기준은 지켰지만 천적 곤충을 활용하면 더욱 친환경적인 재배가 가능합니다." },
+                                { text: "진딧물이 생긴 잎을 일일이 손으로 떼어내며 관리한다.", score: 15, feedback: "[+15점] 정성은 대단하지만 넓은 온실에서는 생물학적 방제 시스템을 도입하는 것이 효율적입니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'thoughtful',
+                            moodText: '상태: 청년 창업농 멘토링 교실',
+                            text: "[Stage 5] 귀농을 꿈꾸는 청년 예비 농업인들에게 '실패를 줄이는 스마트 농업 준비법'을 강의하게 되었습니다. 어떤 조언을 해줄까요?",
+                            choices: [
+                                { text: "처음부터 큰 시설에 무리하게 투자하기보다 현장 실습 농장에서 충분히 경험을 쌓고, 데이터 기반 영농 일지를 쓰는 습관부터 기르라고 조언한다.", score: 40, feedback: "[+40점] 현실적이고 따뜻한 선배 연구사의 조언에 청년 농업인들이 큰 용기와 방향을 얻었습니다!" },
+                                { text: "최신 스마트팜 자동화 설비 종류와 정부 지원금 신청 절차를 소개한다.", score: 25, feedback: "[+25점] 유익한 정보였지만 재배 기본기와 현장 실습의 중요성을 함께 강조해 주면 완벽합니다." },
+                                { text: "수익성이 높은 특용작물 품목 위주로 재배를 시작하라고 권한다.", score: 15, feedback: "[+15점] 판로와 재배 기술을 먼저 익힌 뒤 작물을 선택하는 것이 안전합니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'surprised',
+                            moodText: '상태: 장마철 배수로 긴급 점검!',
+                            text: "[Stage 6] 일주일간 이어지는 장마 예보가 발표되었습니다! 시험 재배 포장의 침수 피해를 막기 위해 가장 먼저 할 일은?",
+                            choices: [
+                                { text: "포장 주변 배수로의 잡초와 흙을 미리 정비해 물길을 확보하고, 비바람에 쓰러지기 쉬운 작물에 지지대를 단단히 보강한다.", score: 40, feedback: "[+40점] 철저한 사전 대비 덕분에 집중호우 속에서도 시험 포장이 끄떡없이 버텨냈습니다!" },
+                                { text: "비닐하우스 측창을 모두 닫고 장마가 지나가기를 기다린다.", score: 25, feedback: "[+25점] 기본 조치는 했지만 배수로 정비와 지지대 보강까지 챙겨야 완벽히 대비할 수 있습니다." },
+                                { text: "비가 내리기 시작하면 현장에 나가 양수기를 가동한다.", score: 15, feedback: "[+15점] 비가 오기 전에 미리 물길을 터두는 것이 훨씬 안전하고 효과적입니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 대한민국 농업기술대상 수상',
+                            text: "[Stage 7] 스마트 농업 기술 보급과 신품종 개발 공로로 '농업기술대상'을 수상했습니다! 김기주 농업연구사의 소감은?",
+                            choices: [
+                                { text: "'농업은 생명을 키우는 가장 오래된 미래 산업입니다. 첨단 과학과 땀방울을 이어주어 농민이 웃고 국민이 안심하는 먹거리를 지키겠습니다!'", score: 40, feedback: "[+40점] 땅의 가치와 첨단 과학을 하나로 이은 최고의 농업연구사로 빛났습니다!", isLast: true },
+                                { text: "'현장에서 함께 땀 흘려주신 농업인분들과 동료 연구원들께 감사드립니다.'", score: 25, feedback: "[+25점] 진심이 담긴 따뜻한 수상 소감이었습니다.", isLast: true },
+                                { text: "'앞으로도 수확량이 많은 품종을 계속 연구해 나가겠습니다.'", score: 15, feedback: "[+15점] 성실한 다짐이지만 지속 가능한 미래 농업의 비전이 더해지면 더욱 멋집니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                aerospace: {
+                    title: '항공우주연구원',
+                    cat: 'science',
+                    tag: '과학·공학·의료',
+                    protagonist: '임태완',
+                    cardDesc: '임태완 연구원의 발사체 궤도 설계와 심우주 탐사 도전기',
+                    intro: {
+                        quote: '"내 이름은 임태완. 저 먼 우주의 끝을 향해 더 강해질 것이다."',
+                        desc: '중력을 거슬러 우주로 향하는 로켓과 위성을 설계하는 항공우주연구원 임태완! 발사체 카운트다운부터 화성 탐사 로버 제어까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'surprised',
+                            moodText: '상태: 발사 1시간 전 강풍 변수!',
+                            text: "[Stage 1] 우주발사체 발사 예정 시각 1시간 전, 상층 대기권에 예상보다 강한 제트기류가 관측되었습니다! 발사 통제실에서 어떤 결정을 내릴까요?",
+                            choices: [
+                                { text: "기상청 및 고층 풍향 레이더 데이터를 정밀 분석한 뒤, 기체 안전 허용 범위를 조금이라도 넘으면 과감히 발사를 연기해 완벽한 안전을 확보한다.", score: 40, feedback: "[+40점] 우주 개발의 제1원칙은 완벽한 안전! 냉철한 판단으로 발사체를 보호하고 다음 발사 창에서 대성공을 거두었습니다!" },
+                                { text: "자세 제어 엔진 출력을 최대로 높여 강풍을 뚫고 예정대로 발사한다.", score: 15, feedback: "[+15점] 무리한 발사는 위험을 초래할 수 있어 기상 조건이 맞을 때 발사하는 것이 철칙입니다." },
+                                { text: "10분 단위로 바람 세기를 지켜보며 발사 직전까지 결정을 보류한다.", score: 25, feedback: "[+25점] 신중했지만 추진제 충전 등 준비 절차를 고려해 명확한 기준선으로 판단하는 것이 좋습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'thoughtful',
+                            moodText: '상태: 화성 탐사 로버 모래 탈출!',
+                            text: "[Stage 2] 화성 탐사 로버가 탐사 도중 부드러운 모래 언덕에 바퀴가 살짝 빠져 움직임이 둔해졌습니다! 공학자 '조우민'과 함께 어떻게 탈출시킬까요?",
+                            choices: [
+                                { text: "무리하게 움직이지 않고 지구 실험실의 똑같은 모형 로버로 모래 탈출 시뮬레이션을 먼저 테스트한 뒤 가장 안전한 각도로 이동시킨다.", score: 40, feedback: "[+40점] 신중한 지상 시뮬레이션 덕분에 수억 km 떨어진 화성 로버를 무사히 구출했습니다!" },
+                                { text: "바퀴 회전 속도를 천천히 조절하며 뒤쪽으로 조금씩 후진을 시도한다.", score: 25, feedback: "[+25점] 차분한 시도였지만 지상 쌍둥이 모델로 먼저 테스트하면 위험을 훨씬 줄일 수 있습니다." },
+                                { text: "출력 최대치로 전진 명령을 보내 한 번에 빠져나오게 한다.", score: 15, feedback: "[+15점] 바퀴가 헛돌며 모래 속으로 조금 더 깊이 들어가 버렸습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'surprised',
+                            moodText: '상태: 우주 파편 회피 기동!',
+                            text: "[Stage 3] 수명이 다한 구형 위성 파편이 빠른 속도로 우리 관측 위성 궤도 근처를 지나갈 예정입니다! 어떻게 대처할까요?",
+                            choices: [
+                                { text: "충돌 확률과 궤도를 정밀 계산해 연료를 최소한으로 쓰면서 안전 궤도로 살짝 비켜가는 회피 기동을 실행한다.", score: 40, feedback: "[+40점] 정밀한 궤도 수정으로 위성을 안전하게 보호하고 연료 수명도 지켜냈습니다!" },
+                                { text: "충돌 확률이 기준치 이하인지 실시간으로 계속 추적 관찰한다.", score: 25, feedback: "[+25점] 주의 깊게 지켜보았지만 여유 있게 미리 회피 기동을 하는 것이 더 안전합니다." },
+                                { text: "위성의 모든 관측 장비를 일시 절전 모드로 전환하고 통과를 기다린다.", score: 15, feedback: "[+15점] 장비 보호에는 도움이 되지만 물리적 궤도 회피가 근본 해결책입니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'smiling',
+                            moodText: '상태: 초소형 큐브위성 경량화 설계',
+                            text: "[Stage 4] 대학생들과 함께 만드는 교육용 초소형 큐브위성 프로젝트! 발사 무게 제한을 맞추면서 카메라와 통신 장비를 다 넣어야 합니다.",
+                            choices: [
+                                { text: "고강도 경량 알루미늄 합금 프레임을 적용하고, 태양전지판과 안테나를 접이식 구조로 설계해 부피와 무게를 획기적으로 줄인다.", score: 40, feedback: "[+40점] 완벽한 우주 공학 설계! 큐브위성이 목표 궤도에서 선명한 지구 사진을 보내왔습니다!" },
+                                { text: "카메라 해상도를 낮추고 작은 배터리를 사용해 무게를 맞춘다.", score: 25, feedback: "[+25점] 무게는 맞췄지만 접이식 구조 설계를 활용하면 성능까지 모두 지킬 수 있습니다." },
+                                { text: "발사체 측에 추가 무게 비용을 내고 기존 크기 그대로 싣는다.", score: 15, feedback: "[+15점] 규격 제한을 맞추는 설계 역량이 항공우주 연구원의 핵심입니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'thoughtful',
+                            moodText: '상태: 달 기지 건설 아이디어',
+                            text: "[Stage 5] 인류가 달에서 연구할 수 있는 '달 기지'를 설계하고 있습니다. 지구에서 무거운 건축 자재를 다 실어 나를 수 없는데 어떻게 지을까요?",
+                            choices: [
+                                { text: "달 표면에 풍부한 달 흙(레골리스)을 재료로 활용해 초대형 3D 프린터로 돔 형태의 기지를 현지에서 직접 출력한다.", score: 40, feedback: "[+40점] 발사 비용을 획기적으로 절감하는 혁신적 우주 건축 아이디어!" },
+                                { text: "가볍고 튼튼한 특수 신소재 모듈을 지구에서 접이식으로 만들어 발사한다.", score: 25, feedback: "[+25점] 현실적인 초기 기지 모델이지만 현지 자원을 활용하면 규모를 훨씬 키울 수 있습니다." },
+                                { text: "달의 자연 동굴 지형을 찾아 내부에 텐트형 실험실을 설치한다.", score: 15, feedback: "[+15점] 방사선 차폐에는 유리하지만 정밀 연구 시설 구축에는 한계가 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'smiling',
+                            moodText: '상태: 어린이 우주 과학 멘토링',
+                            text: "[Stage 6] 우주비행사를 꿈꾸는 초등학생이 '어떻게 하면 로켓을 만드는 연구원이 될 수 있나요?'라고 반짝이는 눈으로 질문합니다.",
+                            choices: [
+                                { text: "'하늘을 올려다보며 왜?라고 묻는 호기심을 잃지 말고, 친구들과 함께 종이비행기부터 모형 로켓까지 직접 만들어 날려보렴!'이라며 응원한다.", score: 40, feedback: "[+40점] 아이의 가슴에 평생 빛날 우주의 꿈과 도전 정신을 심어주었습니다!" },
+                                { text: "수학과 과학 공부를 열심히 하고 항공우주공학과에 진학하라고 안내한다.", score: 25, feedback: "[+25점] 정확한 진로 경로지만 호기심과 탐구의 즐거움을 먼저 일깨워 주면 더욱 좋습니다." },
+                                { text: "우주 연구원 추천 도서 목록을 적어주며 읽어보라고 권한다.", score: 15, feedback: "[+15점] 좋은 선물이었지만 따뜻한 격려의 말을 더해 주면 더욱 기억에 남을 것입니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 심우주 탐사선 발사 카운트다운',
+                            text: "[Stage 7] 인류의 호기심을 싣고 먼 우주로 떠나는 탐사선 발사 카운트다운 10초 전! 관제센터 총괄 연구원 임태완의 마지막 메시지는?",
+                            choices: [
+                                { text: "'이 탐사선은 호기심과 협력으로 뭉친 인류의 꿈을 싣고 미지의 우주로 나아갑니다. 전 시스템 정상, 발사!'", score: 40, feedback: "[+40점] 완벽한 궤도 진입 성공! 관제센터 전체가 환호성과 박수로 가득 찼습니다!", isLast: true },
+                                { text: "'수년간 함께 땀 흘려준 모든 연구팀에게 감사드립니다. 성공적인 비행을 기원합니다!'", score: 25, feedback: "[+25점] 팀워크가 느껴지는 든든한 카운트다운 메시지였습니다.", isLast: true },
+                                { text: "'모든 수치 점검 완료되었습니다. 예정대로 발사 절차를 진행합니다.'", score: 15, feedback: "[+15점] 정확하지만 역사적인 순간의 감동이 조금 더 담겼으면 좋았을 것입니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                composer: {
+                    title: '작곡가',
+                    cat: 'creative',
+                    tag: '예술·미디어·문학',
+                    protagonist: '설윤아',
+                    cardDesc: '설윤아 작곡가의 감성 멜로디와 스튜디오 에피소드',
+                    intro: {
+                        quote: '"내 이름은 설윤아. 세상을 울리는 멜로디로 더 강해질 것이다."',
+                        desc: '음표 하나에 진심을 담아 사람들의 마음을 움직이는 설윤아 작곡가! 녹음실의 돌발 변수부터 대형 프로젝트 마감까지 7단계 스튜디오 여정을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'surprised',
+                            moodText: '상태: 녹음실 컨디션 조율',
+                            text: "[Stage 1] 드라마 OST 녹음 당일, 메인 보컬의 목 컨디션이 살짝 떨어져 고음 파트에서 음정이 흔들립니다. 어떻게 조율할까요?",
+                            choices: [
+                                { text: "보컬에게 따뜻한 차를 건네며 긴장을 풀어준 뒤, 원곡의 감동을 살리면서 음색이 돋보이는 반 키 낮은 편곡을 즉석에서 제안한다.", score: 40, feedback: "[+40점] 유연한 프로듀싱! 보컬의 매력적인 음색이 빛나며 원곡보다 훨씬 감동적인 곡이 완성되었습니다." },
+                                { text: "잠시 30분 휴식을 취하게 한 뒤 컨디션이 돌아오기를 기다려 재녹음을 진행한다.", score: 25, feedback: "[+25점] 배려 있는 선택이었지만 녹음실 대관 시간이 조금 촉박해졌습니다." },
+                                { text: "원곡 키를 유지하기 위해 여러 번 반복 녹음을 진행해 가장 나은 부분을 이어 붙인다.", score: 15, feedback: "[+15점] 곡은 완성되었지만 보컬의 목이 많이 피로해졌습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'thoughtful',
+                            moodText: '상태: 클라이언트 의도 파악',
+                            text: "[Stage 2] 영상 콘텐츠 제작자 '김지민'이 찾아와 '이번 채널 테마곡은 웅장하면서도 따뜻하고, 동시에 짜릿한 느낌으로 부탁드려요!'라고 주문했습니다. 어떻게 소통할까요?",
+                            choices: [
+                                { text: "지민 제작자가 원하는 분위기를 정확히 맞추기 위해 3가지 스타일의 짧은 데모 스케치를 들려주며 핵심 키워드를 구체화한다.", score: 40, feedback: "[+40점] 탁월한 소통! 지민 제작자가 '바로 이 2번 느낌입니다!'라며 감탄했습니다." },
+                                { text: "레퍼런스로 참고할 만한 기존 영상 음악 리스트를 요청해 방향을 잡는다.", score: 25, feedback: "[+25점] 실용적인 접근법으로 무난하게 방향을 조율했습니다." },
+                                { text: "작곡가의 감각을 믿고 평소 선호하는 오케스트라 스타일로 한 곡을 완성해 보낸다.", score: 15, feedback: "[+15점] 곡 퀄리티는 좋았지만 수정 요청이 한 번 더 들어왔습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'surprised',
+                            moodText: '상태: 작업 파일 복구 작전!',
+                            text: "[Stage 3] 광고 음악 납품 2시간 전, 작업 프로그램이 갑자기 종료되면서 방금 믹싱하던 구간이 날아갔습니다! 어떻게 해결할까요?",
+                            choices: [
+                                { text: "침착하게 자동 백업 폴더의 10분 전 임시 파일을 불러온 뒤, 핵심 트랙부터 빠르게 재정비해 제시간에 완벽히 납품한다.", score: 40, feedback: "[+40점] 침착한 위기 관리! 평소 습관화한 백업 시스템 덕분에 마감을 완벽히 지켰습니다." },
+                                { text: "클라이언트에게 상황을 솔직히 알리고 1시간만 납품 시간을 연장해 달라고 정중히 양해를 구한다.", score: 25, feedback: "[+25점] 정직한 소통으로 큰 문제 없이 마무리했습니다." },
+                                { text: "처음부터 다시 믹싱하느라 밤을 새워 다음 날 아침에 전달한다.", score: 15, feedback: "[+15점] 완성은 했지만 일정 지연으로 진땀을 뺐습니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'smiling',
+                            moodText: '상태: 산책길 영감 포착!',
+                            text: "[Stage 4] 후렴구 멜로디가 떠오르지 않아 산책을 나갔는데, 횡단보도 신호음과 카페의 리듬이 겹치며 머릿속에 멋진 악상이 떠올랐습니다!",
+                            choices: [
+                                { text: "그 자리에서 스마트폰 음성 메모로 허밍과 주변 리듬을 즉시 녹음한 뒤, 작업실로 돌아가 일상 사운드를 녹여낸 트렌디한 곡으로 발전시킨다.", score: 40, feedback: "[+40점] 일상을 예술로 바꾸는 크리에이터! 중독성 있는 후렴구로 큰 사랑을 받았습니다." },
+                                { text: "가까운 카페에 들어가 메모장에 계이름을 빠르게 적어 둔다.", score: 25, feedback: "[+25점] 핵심 멜로디는 잘 살렸지만 현장의 생생한 리듬감이 조금 빠졌습니다." },
+                                { text: "산책을 마치고 작업실에 돌아가 기억을 더듬어 피아노를 쳐본다.", score: 15, feedback: "[+15점] 아까 떠올랐던 미묘한 리듬 포인트가 조금 바뀌어 아쉬웠습니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'thoughtful',
+                            moodText: '상태: 연주자와의 합주 조율',
+                            text: "[Stage 5] 현악 4중주 녹음 중, 첼로 연주자가 악보대로 연주하면 감정이 조금 딱딱한 것 같다며 새로운 표현 주법을 제안했습니다.",
+                            choices: [
+                                { text: "연주자의 제안을 반갑게 들어보고 시험 녹음을 진행한 뒤, 기존 버전과 비교해 곡의 감동을 더 깊게 만드는 연주를 채택한다.", score: 40, feedback: "[+40점] 열린 귀를 가진 리더! 연주자의 아이디어를 흡수해 곡의 완성도가 한 차원 높아졌습니다." },
+                                { text: "후렴구 부분에만 아이디어를 부분적으로 적용해 절충안을 만든다.", score: 25, feedback: "[+25점] 균형 잡힌 선택으로 깔끔하게 녹음을 마쳤습니다." },
+                                { text: "전체 편곡 밸런스를 위해 처음 악보대로 통일해서 연주해 달라고 요청한다.", score: 15, feedback: "[+15점] 안정적이지만 새로운 시도의 기회를 놓쳤습니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'smiling',
+                            moodText: '상태: 작가와 작사 협업',
+                            text: "[Stage 6] 작가 '안채영'이 써준 아름다운 가사에 멜로디를 입혀 공동 작업한 곡이 큰 인기를 얻었습니다! 저작권 등록 단계에서 어떻게 처리할까요?",
+                            choices: [
+                                { text: "작곡과 작사 기여도에 따라 투명하고 공정하게 저작권 지분을 나누어 등록하고, 서로의 창작 권리를 존중하는 파트너십을 맺는다.", score: 40, feedback: "[+40점] 실력만큼 빛나는 공정함! 안채영 작가와 최고의 음악 파트너십을 맺게 되었습니다." },
+                                { text: "표준 저작권 협회 기준에 따라 절차를 밟아 등록한다.", score: 25, feedback: "[+25점] 절차대로 깔끔하게 처리했습니다." },
+                                { text: "다음 곡 작업 때 따로 정산하기로 하고 일단 대표자 단독 명의로 먼저 올린다.", score: 15, feedback: "[+15점] 처음부터 공동 창작자 모두의 이름을 명확히 등록하는 것이 가장 바람직합니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 올해의 프로듀서상 수상',
+                            text: "[Stage 7] 수많은 사람들의 마음을 위로한 설윤아 작곡가가 '올해의 프로듀서상'을 수상했습니다! 무대 위 수상 소감으로 어떤 메시지를 전할까요?",
+                            choices: [
+                                { text: "'제 음악이 누군가의 평범한 하루를 영화처럼 만들어 주는 작은 배경음악이 되길 바랍니다. 함께해 준 모든 동료와 리스너분들께 감사드립니다!'", score: 40, feedback: "[+40점] 진심이 담긴 소감에 객석 모두가 따뜻한 박수를 보냈습니다!", isLast: true },
+                                { text: "'앞으로도 더 좋은 곡을 많이 만들어 보답하는 작곡가가 되겠습니다.'", score: 25, feedback: "[+25점] 담백하고 성실한 소감이었습니다.", isLast: true },
+                                { text: "'작업실에 틀어박혀 고생한 보람이 있어서 기쁩니다.'", score: 15, feedback: "[+15점] 솔직하지만 함께한 동료들에 대한 인사가 조금 아쉬웠습니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                designer: {
+                    title: '디자이너',
+                    cat: 'creative',
+                    tag: '예술·미디어·문학',
+                    protagonist: '최민선',
+                    cardDesc: '최민선 디자이너의 감각적인 브랜딩과 모두를 위한 유니버설 디자인',
+                    intro: {
+                        quote: '"내 이름은 최민선. 감각적인 디자인으로 세상을 바꾸며 더 강해질 것이다."',
+                        desc: '예쁜 그림을 넘어 사람들의 불편함을 해결하고 마음을 사로잡는 디자이너 최민선! 브랜드 로고 제작부터 유니버설 패키지 디자인까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'thoughtful',
+                            moodText: '상태: 클라이언트 추상적 요청 해독',
+                            text: "[Stage 1] 창업가 '박서연'이 찾아와 '로고가 심플하면서도 화려하고, 차분하면서도 강렬했으면 좋겠어요!'라고 요청했습니다. 어떻게 방향을 잡을까요?",
+                            choices: [
+                                { text: "무드보드(색상·서체 예시판) 3가지를 준비해 시각적으로 보여주면서, 브랜드가 가장 중요하게 전하고 싶은 핵심 가치 2가지를 함께 좁혀간다.", score: 40, feedback: "[+40점] 추상적인 언어를 시각 언어로 번역하는 프로의 소통력! 단번에 완벽한 방향을 합의했습니다!" },
+                                { text: "다양한 시안 10개를 먼저 그려서 보여준 뒤 고르게 한다.", score: 25, feedback: "[+25점] 성실하지만 먼저 무드보드로 방향을 좁히면 작업 시간을 훨씬 아낄 수 있습니다." },
+                                { text: "디자이너의 감각대로 가장 유행하는 스타일 로고 하나를 완성해 제안한다.", score: 15, feedback: "[+15점] 감각적이지만 클라이언트의 브랜드 정체성을 먼저 조율하는 과정이 필요했습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'smiling',
+                            moodText: '상태: 모두를 위한 유니버설 디자인',
+                            text: "[Stage 2] 제과점의 새로운 음료 및 빵 패키지를 디자인하는 프로젝트! 어르신과 어린이, 색약이 있는 분들도 편하게 이용할 수 있도록 어떤 아이디어를 낼까요?",
+                            choices: [
+                                { text: "명도 대비가 뚜렷한 배색을 사용하고, 직관적인 픽토그램 아이콘과 큰 글씨 영양 표기, 쉽게 뜯을 수 있는 이지컷 절취선을 적용한다.", score: 40, feedback: "[+40점] 누구도 소외되지 않는 따뜻한 유니버설 디자인! 올해의 착한 디자인상을 수상했습니다!" },
+                                { text: "제품 설명 글씨 크기를 기존보다 1.5배 키워서 가독성을 높인다.", score: 25, feedback: "[+25점] 좋은 개선이지만 아이콘과 이지컷 구조까지 더하면 훨씬 배려 깊은 디자인이 됩니다." },
+                                { text: "파스텔 톤의 감성적인 색감과 얇은 필기체 폰트로 고급스러움을 강조한다.", score: 15, feedback: "[+15점] 예쁘지만 작은 글씨와 낮은 대비 때문에 읽기 어려워하는 고객이 생겼습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'surprised',
+                            moodText: '상태: 인쇄 직전 오탈자·색상 점검!',
+                            text: "[Stage 3] 축제 포스터 5,000장 대량 인쇄를 넘기기 직전, 최종 감리 과정에서 화면(RGB)과 인쇄(CMYK) 색감 차이와 작은 날짜 오타를 발견했습니다!",
+                            choices: [
+                                { text: "즉시 인쇄소에 파일 교체를 요청해 날짜 오타를 수정하고, 실제 인쇄용 색상표(팬톤 컬러) 기준으로 색감을 보정해 사고를 막는다.", score: 40, feedback: "[+40점] 마지막 1%까지 놓치지 않는 디자이너의 눈썰미! 대량 인쇄 사고를 완벽히 예방했습니다!" },
+                                { text: "날짜 오타만 급히 수정해서 인쇄를 진행하고 색감은 그대로 둔다.", score: 25, feedback: "[+25점] 오타는 잘 막았지만 인쇄 색상 모드까지 함께 보정하면 결과물이 훨씬 선명해집니다." },
+                                { text: "이미 인쇄소에 파일을 넘겼으니 그냥 진행하도록 둔다.", score: 15, feedback: "[+15점] 인쇄 전 마지막 순간까지 확인하고 바로잡는 것이 디자이너의 책임입니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'smiling',
+                            moodText: '상태: 친환경 제로 웨이스트 패키지',
+                            text: "[Stage 4] 농업연구사 '김기주'가 개발한 신품종 사과 선물 세트의 포장 상자를 디자인하게 되었습니다. 환경까지 생각하는 어떤 구조를 만들까요?",
+                            choices: [
+                                { text: "스티로폼과 비닐 테이프 없이 종이 접기 구조만으로 튼튼하게 고정되는 골판지 완충 패키지와 콩기름 잉크 인쇄를 적용한다.", score: 40, feedback: "[+40점] 버릴 것 없는 똑똑한 에코 패키지! 환경을 생각하는 소비자들에게 폭발적인 호응을 얻었습니다!" },
+                                { text: "재활용이 가능한 종이 쇼핑백과 심플한 스티커 라벨을 디자인한다.", score: 25, feedback: "[+25점] 깔끔한 디자인이지만 내부 완충재까지 종이 구조로 해결하면 더욱 혁신적입니다." },
+                                { text: "화려한 금박 코팅과 두꺼운 자석 상자로 고급 선물 느낌을 살린다.", score: 15, feedback: "[+15점] 고급스럽지만 분리배출이 어려워 환경 부담이 커집니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'thoughtful',
+                            moodText: '상태: 작가와 북커버 아트 협업',
+                            text: "[Stage 5] 작가 '안채영'의 첫 소설집 표지 디자인을 맡았습니다. 책의 여운을 가장 잘 살릴 수 있는 디자인 과정은 무엇일까요?",
+                            choices: [
+                                { text: "원고 전체를 정독하며 주인공의 감정선과 핵심 상징물을 찾아낸 뒤, 작가와 대화를 나누며 이야기의 여운이 스며든 일러스트 표지를 완성한다.", score: 40, feedback: "[+40점] '제 마음속 장면을 그대로 그려주셨어요!' 작가와 독자 모두가 극찬한 베스트셀러 표지가 탄생했습니다!" },
+                                { text: "책 제목과 줄거리 요약본을 바탕으로 트렌디한 타이포그래피 표지를 만든다.", score: 25, feedback: "[+25점] 세련된 표지였지만 작품 전체를 읽고 담아낸 상징성이 더해지면 더욱 깊이가 생깁니다." },
+                                { text: "서점 베스트셀러 코너에서 요즘 가장 잘 팔리는 표지 레이아웃을 참고해 제작한다.", score: 15, feedback: "[+15점] 유행도 좋지만 그 책만의 고유한 이야기를 시각화하는 것이 가장 중요합니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'thoughtful',
+                            moodText: '상태: 정품 폰트·이미지 라이선스 관리',
+                            text: "[Stage 6] 팀 프로젝트 마감 날, 팀원이 인터넷에서 출처가 불분명한 무료 폰트와 이미지를 가져와 시안에 넣었습니다. 어떻게 조치할까요?",
+                            choices: [
+                                { text: "상업적 이용이 허용된 정식 라이선스 폰트와 자체 제작 그래픽으로 즉시 교체해 저작권 분쟁 위험을 100% 차단한다.", score: 40, feedback: "[+40점] 창작자의 권리를 지키는 성숙한 디자이너의 자세! 팀 전체를 안전하게 보호했습니다!" },
+                                { text: "출처 표기만 하단에 작게 추가하고 시안을 제출한다.", score: 15, feedback: "[+15점] 상업적 이용 불가 자료는 출처를 표기해도 사용할 수 없습니다." },
+                                { text: "팀원에게 직접 저작권 허용 범위를 확인해 오라고 요청한다.", score: 25, feedback: "[+25점] 확인 절차는 좋지만 직접 검증된 정품 리소스로 교체해 주는 것이 가장 확실합니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 글로벌 디자인 어워드 본상',
+                            text: "[Stage 7] 최민선 디자이너의 유니버설 패키지 디자인이 국제 디자인 어워드 본상을 수상했습니다! 무대 위 수상 소감은?",
+                            choices: [
+                                { text: "'좋은 디자인은 화려하게 뽐내는 것이 아니라, 누군가의 일상을 조금 더 편하고 따뜻하게 배려하는 마음이라고 믿습니다. 감사합니다!'", score: 40, feedback: "[+40점] 디자인의 진정한 가치를 증명한 최고의 디자이너로 빛났습니다!", isLast: true },
+                                { text: "'함께 밤새 아이디어를 고민해 준 팀원들과 클라이언트분들께 감사드립니다.'", score: 25, feedback: "[+25점] 협업의 가치를 담은 따뜻한 소감이었습니다.", isLast: true },
+                                { text: "'앞으로도 감각적이고 트렌디한 작품을 많이 선보이겠습니다.'", score: 15, feedback: "[+15점] 열정은 좋지만 사람을 향한 디자인 철학이 더해지면 더욱 울림이 큽니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                radiologist: {
+                    title: '방사선사',
+                    cat: 'science',
+                    tag: '과학·공학·의료',
+                    protagonist: '박민서',
+                    cardDesc: '박민서 방사선사의 정밀 의료 영상 촬영과 안전한 환자 케어 미션',
+                    intro: {
+                        quote: '"내 이름은 박민서. 정밀한 의료 영상으로 생명을 지키며 더 강해질 것이다."',
+                        desc: '몸속 보이지 않는 곳까지 선명하고 안전하게 비추어 정확한 진단을 돕는 방사선사 박민서! 안전한 촬영 원칙부터 긴장한 환자 안심시키기까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'thoughtful',
+                            moodText: '상태: 동명이인 및 촬영 부위 교차 확인!',
+                            text: "[Stage 1] 바쁜 오전 외래 시간, 촬영실에 들어온 환자의 차트와 본인 확인을 진행합니다! 가장 먼저 철저히 지켜야 할 안전 수칙은?",
+                            choices: [
+                                { text: "환자 본인에게 직접 성함과 생년월일을 말씀해 달라고 확인한 뒤, 처방된 촬영 부위(좌·우 구분)와 금속 소지품 제거 여부를 꼼꼼히 점검한다.", score: 40, feedback: "[+40점] 환자 안전 수칙 100% 준수! 정확한 부위와 선명한 화질로 재촬영 없는 완벽한 영상을 얻었습니다!" },
+                                { text: "대기실에 있던 차트 이름을 부르고 대답한 환자를 바로 촬영실로 안내한다.", score: 15, feedback: "[+15점] 동명이인이나 좌우 부위 혼동을 막기 위해 반드시 본인의 생년월일과 부위를 재확인해야 합니다." },
+                                { text: "환자 팔찌 바코드만 스캔하고 빠르게 촬영을 진행한다.", score: 25, feedback: "[+25점] 바코드 확인도 좋지만 구두로 부위와 금속 소지품 여부를 함께 확인하면 더욱 안전합니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'surprised',
+                            moodText: '상태: MRI 검사실 긴장한 환자 케어!',
+                            text: "[Stage 2] 좁은 원통형 MRI 장비 안으로 들어가야 하는 '안채영' 환자가 '기계 소리가 크고 답답할까 봐 너무 떨려요...'라며 긴장하고 있습니다. 어떻게 도울까요?",
+                            choices: [
+                                { text: "검사 전 귀마개와 헤드셋을 착용해 드리고, 언제든 누르면 바로 의료진과 대화하고 멈출 수 있는 비상 호출 벨을 손에 쥐여주며 안심시킨다.", score: 40, feedback: "[+40점] 세심한 배려 덕분에 환자가 심리적 안정을 찾고 한 번에 선명한 검사 영상을 마쳤습니다!" },
+                                { text: "검사 시간이 15분 정도로 금방 끝나니 눈을 감고 계시라고 안내한다.", score: 25, feedback: "[+25점] 차분한 안내였지만 호출 벨 사용법과 소음 보호 장비를 먼저 챙겨드리면 불안이 훨씬 줄어듭니다." },
+                                { text: "움직이면 다시 찍어야 하니 절대 움직이지 마시라고 강조한다.", score: 15, feedback: "[+15점] 오히려 환자가 더 긴장해서 몸에 힘이 들어갈 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'smiling',
+                            moodText: '상태: 어린이 엑스레이 촬영 눈높이 소통',
+                            text: "[Stage 3] 자전거를 타다 넘어져 손목 엑스레이를 찍으러 온 7살 어린이가 커다란 기계를 보고 겁을 먹었습니다. 어떻게 마음을 열어줄까요?",
+                            choices: [
+                                { text: "'우와, 이 우주선 카메라로 네 손목 속 튼튼한 뼈 슈퍼히어로를 사진 찍어줄 거야! 3초만 로봇처럼 딱 멈춰볼까?'라며 놀이처럼 유도한다.", score: 40, feedback: "[+40점] 아이가 신나서 3초간 완벽하게 포즈를 취한 덕분에 단 한 번에 선명한 영상이 나왔습니다!" },
+                                { text: "보호자에게 납 앞치마를 입혀드리고 아이 옆에서 손을 잡아주게 한다.", score: 25, feedback: "[+25점] 안전한 방법이지만 아이 눈높이 설명을 곁들이면 아이 스스로 씩씩하게 참여합니다." },
+                                { text: "빨리 끝내주겠다고 말하며 자세를 잡아주고 즉시 촬영한다.", score: 15, feedback: "[+15점] 아이가 놀라서 움직이면 재촬영을 해야 할 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'thoughtful',
+                            moodText: '상태: 방사선 피폭 최소화(ALARA) 원칙',
+                            text: "[Stage 4] 불필요한 방사선 노출을 최소화하면서 진단 가치가 높은 최적의 영상을 얻기 위해 방사선사가 실천해야 할 핵심 자세는?",
+                            choices: [
+                                { text: "환자 체격에 맞는 적정 선량을 정밀 설정하고, 촬영 부위 외의 신체 부위에는 차폐 보호구를 착용시켜 안전성과 화질을 모두 확보한다.", score: 40, feedback: "[+40점] 합리적으로 달성 가능한 최소 선량(ALARA) 원칙의 완벽한 실천! 환자의 안전을 지켜냈습니다!" },
+                                { text: "무조건 선량을 가장 낮게 설정해서 어둡더라도 빠르게 촬영한다.", score: 20, feedback: "[+20점] 화질이 너무 흐려져 재촬영하게 되면 오히려 노출이 늘어나므로 적정 선량 균형이 중요합니다." },
+                                { text: "모든 환자에게 동일한 기본 설정값으로 통일해서 촬영한다.", score: 15, feedback: "[+15점] 체격과 부위에 맞춘 세밀한 선량 조절이 방사선사의 전문 역량입니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'surprised',
+                            moodText: '상태: MRI실 반입 금지 금속 점검!',
+                            text: "[Stage 5] 강한 자석이 작동하는 MRI실 입구에서 보호자가 스마트폰과 열쇠가 든 주머니 그대로 따라 들어가려 하고 있습니다! 어떻게 대응할까요?",
+                            choices: [
+                                { text: "즉시 정중히 멈춰 세운 뒤, 강한 자기장 때문에 금속 물품이 장비로 끌려가 위험할 수 있음을 설명하고 외부 사물함에 안전하게 보관하도록 안내한다.", score: 40, feedback: "[+40점] 철저한 자기장 안전 관리! 장비 손상과 안전사고를 사전에 100% 예방했습니다!" },
+                                { text: "보호자는 대기실에서 기다리시도록 안내하고 문만 닫는다.", score: 25, feedback: "[+25점] 안전은 지켰지만 환자 본인에게도 숨겨진 금속(파스, 머리핀 등)이 없는지 한 번 더 확인하면 완벽합니다." },
+                                { text: "주머니에 손만 넣고 조심히 서 계시라고 안내한다.", score: 15, feedback: "[+15점] MRI실에는 어떠한 자성 금속 물품도 절대 반입해서는 안 됩니다!" }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'smiling',
+                            moodText: '상태: 응급 이동형(포터블) 촬영 협력',
+                            text: "[Stage 6] 중환자실에 계신 환자를 위해 이동형 엑스레이 장비를 끌고 병동으로 출동했습니다! 의료진과 어떻게 협력할까요?",
+                            choices: [
+                                { text: "병동 간호사들과 호흡을 맞춰 환자 튜브나 선이 당겨지지 않게 조심히 자세를 잡고, 주변 의료진에게 촬영 신호를 미리 알려 안전하게 촬영한다.", score: 40, feedback: "[+40점] 매끄러운 다학제 팀워크! 신속하고 정확한 영상 전달로 치료 방향 결정에 결정적 도움을 주었습니다!" },
+                                { text: "장비를 세팅한 뒤 병동 간호사들에게 환자 자세를 잡아달라고 요청한다.", score: 25, feedback: "[+25점] 협력은 좋았지만 주변 의료진의 방사선 차폐 신호까지 세심히 챙기면 더욱 좋습니다." },
+                                { text: "혼자 빠르게 장비를 조작해 촬영을 마치고 영상의학과로 복귀한다.", score: 15, feedback: "[+15점] 병동 의료진과의 긴밀한 소통이 환자 안전의 핵심입니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 우수 의료기사 표창 수상',
+                            text: "[Stage 7] 정밀한 영상 품질과 환자 중심 안전 관리로 '병원 우수 의료기사상'을 받았습니다! 박민서 방사선사의 다짐은?",
+                            choices: [
+                                { text: "'선명한 한 장의 영상이 정확한 진단의 시작입니다. 보이지 않는 곳까지 비추는 전문성과 따뜻한 배려로 환자의 생명을 지키겠습니다!'", score: 40, feedback: "[+40점] 의사와 환자 모두가 신뢰하는 최고의 의료 영상 전문가로 빛났습니다!", isLast: true },
+                                { text: "'함께 현장을 지켜준 영상의학과 동료들과 의료진에게 감사드립니다.'", score: 25, feedback: "[+25점] 팀워크가 느껴지는 든든한 수상 소감이었습니다.", isLast: true },
+                                { text: "'최신 의료 영상 장비 운용 기술을 더욱 열심히 익히겠습니다.'", score: 15, feedback: "[+15점] 기술 연마 의지는 좋지만 환자를 향한 따뜻한 사명감이 더해지면 더욱 빛납니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                banker: {
+                    title: '은행원',
+                    cat: 'social',
+                    tag: '교육·금융·비즈니스',
+                    protagonist: '박준수',
+                    cardDesc: '박준수 은행원의 고객 자산 보호와 스마트 금융 컨설팅 미션',
+                    intro: {
+                        quote: '"내 이름은 박준수. 신뢰받는 금융 전문가로 더 강해질 것이다."',
+                        desc: '고객의 소중한 땀방울이 담긴 자산을 지키고 꿈을 응원하는 스마트 은행원 박준수! 청년 첫 월급 관리부터 금융사기 예방까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'smiling',
+                            moodText: '상태: 첫 월급 통장 관리 상담',
+                            text: "[Stage 1] 첫 월급을 받은 사회초년생 '임태완' 고객이 '돈을 체계적으로 모으고 싶은데 어떻게 시작해야 할까요?'라며 상담을 요청했습니다.",
+                            choices: [
+                                { text: "급여 통장·비상금 통장·저축 통장을 나누는 '통장 쪼개기'와 월급날 자동이체 습관을 알기 쉽게 설계해 준다.", score: 40, feedback: "[+40점] 평생 가는 건강한 금융 습관의 첫 단추를 완벽하게 끼워주었습니다!" },
+                                { text: "우대금리를 받을 수 있는 청년 전용 적금 상품을 추천해 가입을 돕는다.", score: 25, feedback: "[+25점] 좋은 상품 추천이지만 전체적인 지출·저축 관리 구조를 함께 잡아주면 더욱 유익합니다." },
+                                { text: "입출금 통장 하나에 모아두고 남는 돈을 매달 저축하라고 안내한다.", score: 15, feedback: "[+15점] 선저축 후지출 습관을 들이는 것이 목돈 마련에 훨씬 유리합니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'surprised',
+                            moodText: '상태: 창구 앞 금융사기 예방!',
+                            text: "[Stage 2] 어르신 고객이 창구에 오셔서 '급히 현금을 찾아서 역 앞으로 가져가야 해요!'라며 불안한 표정으로 큰 금액 인출을 요청하십니다!",
+                            choices: [
+                                { text: "즉시 인출을 잠시 늦추면서 '어르신, 잠깐만요! 가족분 번호로 제 전화기로 먼저 확인해 드릴게요'라며 안심시키고 동시에 112에 신속히 신고한다.", score: 40, feedback: "[+40점] 침착한 기지로 금융사기 피해를 100% 막고 감사장까지 받았습니다!" },
+                                { text: "금융사기 예방 문진표를 함께 작성하며 사용 용도를 자세히 여쭤본다.", score: 25, feedback: "[+25점] 중요한 절차지만 가족과 직접 통화 확인을 도와드리면 훨씬 빠르게 안심시킬 수 있습니다." },
+                                { text: "현금 대신 계좌이체를 이용하시도록 권유하며 돌려보낸다.", score: 15, feedback: "[+15점] 다른 지점이나 ATM으로 가실 수 있으므로 현장에서 즉시 보호하는 것이 최선입니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'thoughtful',
+                            moodText: '상태: 소상공인 성장 금융 지원',
+                            text: "[Stage 3] 담보는 조금 부족하지만 매일 새벽 정성껏 빵을 굽고 단골손님이 늘어나는 동네 베이커리 사장님이 오븐 확장 자금을 신청하셨습니다.",
+                            choices: [
+                                { text: "단순 담보 외에 꾸준한 매출 증가 추이와 성실한 상환 계획, 소상공인 정책 지원 상품을 연계해 합리적인 조건으로 꿈을 응원한다.", score: 40, feedback: "[+40점] 지역 경제를 살리는 따뜻한 금융! 빵집이 동네 명소로 성장했습니다!" },
+                                { text: "신용보증재단 보증서 발급 절차를 안내해 대출 한도를 높일 수 있도록 돕는다.", score: 25, feedback: "[+25점] 실질적인 도움이 되는 안내였지만 정책 지원 금리 혜택까지 함께 챙겨주면 더욱 좋습니다." },
+                                { text: "현재 담보 기준에 맞춘 소액 한도만 우선 승인해 드린다.", score: 15, feedback: "[+15점] 안전하지만 사업 확장 시기를 놓치지 않도록 다양한 지원 제도를 연계해 주면 좋습니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'smiling',
+                            moodText: '상태: 쉬운 모바일 뱅킹 안내',
+                            text: "[Stage 4] 스마트폰 뱅킹 앱이 낯설어 간단한 이체 업무 때문에 매번 창구를 찾아오시는 어르신이 방문하셨습니다.",
+                            choices: [
+                                { text: "업무를 처리해 드리면서 큰 글씨 모드 설정과 자주 쓰는 계좌 등록 방법을 천천히 함께 연습해 드린다.", score: 40, feedback: "[+40점] '이제 집에서도 손주 용돈 바로 보낼 수 있겠네!' 어르신이 함박웃음을 지으셨습니다!" },
+                                { text: "그림으로 된 큰 글씨 모바일 뱅킹 안내 책자를 드리며 설명한다.", score: 25, feedback: "[+25점] 친절한 안내였지만 직접 화면을 눌러보며 한 번 연습해 보시면 자신감이 훨씬 커집니다." },
+                                { text: "창구에서 수수료 없이 처리해 드릴 테니 편하실 때 오시라고 안내한다.", score: 15, feedback: "[+15점] 다정한 응대였지만 디지털 사용법을 익히시면 어르신의 일상이 더욱 편리해집니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'surprised',
+                            moodText: '상태: 마감 정산 오차 확인!',
+                            text: "[Stage 5] 영업 마감 후 현금 정산 시간, 장부 금액과 실제 금고 속 현금이 딱 1만 원 차이가 납니다! 어떻게 처리할까요?",
+                            choices: [
+                                { text: "당일 거래 전표와 CCTV, 지폐 계수기 기록을 처음부터 끝까지 꼼꼼히 대조해 정확한 원인을 찾아내고 규정에 맞게 보고한다.", score: 40, feedback: "[+40점] 1원의 오차도 허용하지 않는 프로페셔널함! 원인을 정확히 찾아 깔끔히 정산했습니다!" },
+                                { text: "책임자에게 먼저 상황을 보고한 뒤 함께 전표를 재검토한다.", score: 25, feedback: "[+25점] 투명한 보고 절차로 안전하게 문제를 해결했습니다." },
+                                { text: "다음 날 아침에 다시 한번 세어보기로 하고 금고를 잠근다.", score: 15, feedback: "[+15점] 정산 오차는 당일 영업 마감 전에 원인을 밝히는 것이 철칙입니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'thoughtful',
+                            moodText: '상태: 청소년 경제·금융 특강',
+                            text: "[Stage 6] 와우고등학교에서 '청소년을 위한 똑똑한 경제·금융 교실' 일일 강사로 초청받았습니다. 어떤 주제로 소통할까요?",
+                            choices: [
+                                { text: "신용점수의 중요성, 올바른 용돈 관리, 금융사기 예방법 등 실생활에 꼭 필요한 금융 상식을 퀴즈로 재미있게 알려준다.", score: 40, feedback: "[+40점] 학생들의 눈이 반짝반짝! 실생활에 바로 쓰이는 유익한 경제 특강이었습니다!" },
+                                { text: "저축과 투자의 기본 개념을 뉴스 사례와 함께 알기 쉽게 설명한다.", score: 25, feedback: "[+25점] 유익한 강의였지만 참여형 퀴즈를 곁들이면 몰입도가 더욱 높아집니다." },
+                                { text: "은행원의 하루 일과와 금융권 진로 준비 과정을 중심으로 소개한다.", score: 15, feedback: "[+15점] 진로 탐색에는 좋았지만 실생활 금융 습관 이야기가 더해지면 더욱 알찼을 것입니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 올해의 베스트 뱅커 수상',
+                            text: "[Stage 7] 고객 칭찬 최다 수상으로 '올해의 베스트 뱅커'가 되었습니다! 박준수 은행원이 가장 지키고 싶은 가치는 무엇인가요?",
+                            choices: [
+                                { text: "'신뢰는 은행의 생명입니다. 고객의 소중한 땀방울이 담긴 자산을 내 가족의 것처럼 정직하고 따뜻하게 지키겠습니다.'", score: 40, feedback: "[+40점] 고객과 동료 모두가 믿고 의지하는 최고의 금융 파트너로 빛났습니다!", isLast: true },
+                                { text: "'고객 한 분 한 분의 상황에 맞는 최적의 금융 솔루션을 드리도록 노력하겠습니다.'", score: 25, feedback: "[+25점] 전문성과 성실함이 느껴지는 소감이었습니다.", isLast: true },
+                                { text: "'정확하고 신속한 업무 처리로 고객 만족을 이어가겠습니다.'", score: 15, feedback: "[+15점] 기본에 충실하지만 따뜻한 신뢰의 가치가 조금 더 담겼으면 좋았을 것입니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                writer: {
+                    title: '작가',
+                    cat: 'creative',
+                    tag: '예술·미디어·문학',
+                    protagonist: '안채영',
+                    cardDesc: '안채영 작가의 깊은 취재와 마음을 울리는 스토리텔링 미션',
+                    intro: {
+                        quote: '"내 이름은 안채영. 마음을 움직이는 글로 더 강해질 것이다."',
+                        desc: '평범한 일상 속에서 반짝이는 이야기를 길어 올려 독자의 마음을 위로하는 작가 안채영! 슬럼프 극복부터 베스트셀러 출간까지 7단계 창작 여정을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'thoughtful',
+                            moodText: '상태: 백지 앞 슬럼프 돌파법!',
+                            text: "[Stage 1] 새 장편소설 연재를 앞두고 흰 화면 앞에서 첫 문장이 쉽게 써지지 않아 고민에 빠졌습니다. 어떻게 창작의 물꼬를 틀까요?",
+                            choices: [
+                                { text: "완벽한 첫 문장 강박을 내려놓고, 주인공이 가장 소중히 여기는 물건이나 오늘 겪은 작은 사건을 10분간 자유롭게 스케치하며 감각을 깨운다.", score: 40, feedback: "[+40점] 막혀 있던 이야기의 댐이 시원하게 열리며 매력적인 주인공이 살아 움직이기 시작했습니다!" },
+                                { text: "좋아하는 명작 소설들의 첫 문장을 필사하면서 문장의 리듬을 익힌다.", score: 25, feedback: "[+25점] 좋은 워밍업이지만 내 주인공만의 구체적 장면을 바로 적어보면 더 빠르게 몰입됩니다." },
+                                { text: "영감이 떠오를 때까지 며칠간 노트북을 덮어두고 휴식을 취한다.", score: 15, feedback: "[+15점] 휴식도 필요하지만 매일 조금씩이라도 쓰는 루틴이 슬럼프를 이기는 힘입니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'smiling',
+                            moodText: '상태: 생생한 현장 취재 인터뷰',
+                            text: "[Stage 2] 제빵사와 연구원들이 등장하는 직업 소설을 쓰기 위해 실제 현장을 취재하러 갔습니다! 어떤 취재 방식이 글에 생동감을 불어넣을까요?",
+                            choices: [
+                                { text: "직업의 화려한 순간뿐만 아니라 출근길 풍경, 손에 밴 냄새, 보람을 느끼는 사소한 습관까지 세심하게 질문하고 기록한다.", score: 40, feedback: "[+40점] '작가님, 진짜 제빵사가 쓴 글 같아요!' 독자들의 극찬을 받은 디테일의 힘이 완성되었습니다!" },
+                                { text: "해당 직업의 전문 용어와 하루 일과표 목록을 꼼꼼히 받아 적는다.", score: 25, feedback: "[+25점] 정확한 정보였지만 인물의 감정과 오감 묘사를 함께 취재하면 소설이 훨씬 살아납니다." },
+                                { text: "인터넷 다큐멘터리 영상을 참고해 상상력으로 장면을 구성한다.", score: 15, feedback: "[+15점] 직접 발로 뛰며 들은 현장의 목소리만이 줄 수 있는 진정성이 조금 아쉬웠습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'surprised',
+                            moodText: '상태: 편집자의 냉철한 원고 피드백',
+                            text: "[Stage 3] 출판사 편집자가 초고를 읽고 '중반부 전개가 조금 느슨해서 독자들이 지루해할 수 있어요. 3장을 과감히 줄여보는 건 어떨까요?'라고 제안했습니다.",
+                            choices: [
+                                { text: "애착이 가는 문장이라도 독자의 몰입을 위해 객관적으로 다시 읽고, 핵심 갈등이 선명해지도록 군더더기를 과감히 다듬는다.", score: 40, feedback: "[+40점] '고쳐 쓰기가 진짜 글쓰기다!' 퇴고 후 이야기의 긴장감과 여운이 폭발적으로 살아났습니다!" },
+                                { text: "3장의 분량을 절반만 줄이고 나머지 내용은 뒤에 재배치한다.", score: 25, feedback: "[+25점] 무난한 절충안이지만 과감한 생략이 때로는 작품을 더욱 빛나게 합니다." },
+                                { text: "작가의 의도가 담긴 장면이므로 원래 원고 그대로 출간해 달라고 고집한다.", score: 15, feedback: "[+15점] 독자의 시선으로 원고를 바라보는 편집자의 조언을 수용하면 완성도가 높아집니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'thoughtful',
+                            moodText: '상태: 역사·과학 고증 정확성 확인',
+                            text: "[Stage 4] 작품 속에 역사적 배경과 과학 실험 장면이 등장합니다. 역사 선생님 '박종석'과 과학 연구원들에게 자문을 구할 때 어떤 태도가 좋을까요?",
+                            choices: [
+                                { text: "사소한 시대 소품이나 과학 원리도 독자에게 잘못된 상식을 심어주지 않도록 전문가 자문을 거쳐 철저히 고증한다.", score: 40, feedback: "[+40점] 탄탄한 고증 위에 세워진 판타지! 재미와 신뢰를 동시에 잡은 명작이 되었습니다!" },
+                                { text: "이야기 흐름에 꼭 필요한 큰 사건만 시대 배경에 맞추어 작성한다.", score: 25, feedback: "[+25점] 큰 틀은 맞았지만 세부 디테일까지 고증하면 작품의 품격이 한층 올라갑니다." },
+                                { text: "소설적 허용이므로 자유롭게 상상으로 설정해서 집필한다.", score: 15, feedback: "[+15점] 기본적인 사실 고증이 탄탄할수록 허구의 이야기도 진짜처럼 느껴집니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'smiling',
+                            moodText: '상태: 디자이너와 책 디자인 회의',
+                            text: "[Stage 5] 디자이너 '최민선'과 함께 출간될 책의 표지와 본문 글씨 크기, 종이 질감을 결정하고 있습니다. 어떤 책을 만들고 싶으신가요?",
+                            choices: [
+                                { text: "독자가 책을 펼쳤을 때 눈이 편안한 본문 여백과 따뜻한 종이 질감, 이야기의 감성이 담긴 표지가 어우러진 소장하고 싶은 책을 만든다.", score: 40, feedback: "[+40점] '읽는 내내 마음이 따뜻해지는 책!' 서점 MD 추천 도서로 선정되었습니다!" },
+                                { text: "화려한 표지 일러스트에 집중해 서점 매대에서 눈에 잘 띄게 만든다.", score: 25, feedback: "[+25점] 시선을 끄는 것도 좋지만 본문 가독성과 종이 질감까지 배려하면 독자 만족도가 높습니다." },
+                                { text: "출판사에 모든 디자인 결정을 일임하고 원고 마감만 마친다.", score: 15, feedback: "[+15점] 작가가 책의 물성과 분위기까지 함께 고민하면 더욱 완성도 높은 작품이 됩니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'smiling',
+                            moodText: '상태: 독자와의 북토크 만남',
+                            text: "[Stage 6] 북토크 행사에서 한 독자가 '작가님의 책을 읽고 힘든 시기를 잘 버텨낼 용기를 얻었어요'라며 진심 어린 감사를 전했습니다.",
+                            choices: [
+                                { text: "'제 글이 누군가의 마음에 작은 등불이 되었다니 제가 더 큰 위로를 받았습니다. 오늘 들려주신 이야기도 제 다음 글의 소중한 힘이 될 거예요'라고 화답한다.", score: 40, feedback: "[+40점] 작가와 독자가 서로의 삶을 응원하는 감동적인 북토크가 되었습니다!" },
+                                { text: "감사 인사와 함께 책 속지에 정성스러운 응원 문구와 사인을 적어드린다.", score: 25, feedback: "[+25점] 따뜻한 사인 선물이었지만 독자의 이야기에 깊이 공감해 주면 더욱 큰 감동이 됩니다." },
+                                { text: "책을 끝까지 재미있게 읽어주셔서 감사하다고 정중히 인사한다.", score: 15, feedback: "[+15점] 예의 바른 인사였지만 진심 어린 교감이 조금 더 담겼으면 좋았을 것입니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 올해의 작가상 수상 소감',
+                            text: "[Stage 7] 안채영 작가의 작품이 '올해의 젊은 작가상'을 수상했습니다! 무대 위에서 전하고 싶은 마지막 메시지는?",
+                            choices: [
+                                { text: "'세상에는 아직 쓰이지 않은 소중한 이야기들이 가득합니다. 평범한 사람들의 진심을 기록하며 오래도록 곁에 남는 글을 쓰겠습니다!'", score: 40, feedback: "[+40점] 문단의 찬사와 독자들의 사랑을 동시에 받은 최고의 작가로 빛났습니다!", isLast: true },
+                                { text: "'원고를 함께 다듬어 주신 편집자님과 독자 여러분께 진심으로 감사드립니다.'", score: 25, feedback: "[+25점] 감사함이 담긴 따뜻한 소감이었습니다.", isLast: true },
+                                { text: "'다음 작품도 빠른 시일 내에 출간할 수 있도록 열심히 쓰겠습니다.'", score: 15, feedback: "[+15점] 성실한 다짐이지만 작가로서 품은 문학적 가치가 더해지면 더욱 멋집니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                marketer: {
+                    title: '마케터',
+                    cat: 'social',
+                    tag: '교육·금융·비즈니스',
+                    protagonist: '박서연',
+                    cardDesc: '박서연 마케터의 데이터 기반 트렌드 기획과 브랜드 스토리텔링 미션',
+                    intro: {
+                        quote: '"내 이름은 박서연. 트렌드를 이끄는 기획으로 더 강해질 것이다."',
+                        desc: '소비자의 숨은 마음을 읽고 제품에 매력적인 이야기를 입혀 세상을 움직이는 마케터 박서연! 신제품 런칭부터 팝업스토어 대성공까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'thoughtful',
+                            moodText: '상태: 소비자 진짜 니즈 파악!',
+                            text: "[Stage 1] 학생들을 위한 새로운 기능성 텀블러 마케팅 기획을 맡았습니다! 가장 먼저 어떤 조사부터 시작할까요?",
+                            choices: [
+                                { text: "학생들을 직접 인터뷰하고 설문하여 '가방 속에서 물이 새지 않는 잠금장치'와 '책상 위에서 쓰러지지 않는 안정감'이 진짜 핵심 니즈임을 포착한다.", score: 40, feedback: "[+40점] 현장의 목소리에서 황금 인사이트 발견! '가방 속 안심 텀블러' 캠페인이 대히트를 쳤습니다!" },
+                                { text: "경쟁사 텀블러의 판매 순위와 가격대 데이터를 분석한다.", score: 25, feedback: "[+25점] 시장 분석도 중요하지만 실제 사용자의 불편함을 직접 들으면 차별화 포인트를 찾을 수 있습니다." },
+                                { text: "유명 연예인을 모델로 섭외해 브랜드 인지도를 빠르게 높이는 기획안을 낸다.", score: 15, feedback: "[+15점] 제품만의 핵심 매력을 먼저 정의한 뒤 홍보 모델을 정하는 것이 효과적입니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'smiling',
+                            moodText: '상태: 디자이너·영상 제작자 협업!',
+                            text: "[Stage 2] 영상 제작자 '김지민', 디자이너 '최민선'과 함께 신제품 런칭 캠페인 팀을 꾸렸습니다! 팀 시너지를 극대화하는 방법은?",
+                            choices: [
+                                { text: "캠페인의 핵심 한 줄 메시지와 타깃 고객 페르소나를 명확히 공유한 뒤, 각자의 전문 영역에서 창의적인 아이디어를 자유롭게 펼치도록 이끈다.", score: 40, feedback: "[+40점] 완벽한 크리에이티브 디렉팅! 영상과 디자인이 하나의 목소리로 어우러져 폭발적인 반응을 얻었습니다!" },
+                                { text: "세부적인 영상 컷과 디자인 색상까지 마케터가 미리 지정해 전달한다.", score: 20, feedback: "[+20점] 방향은 명확하지만 파트너들의 전문성과 창의성을 존중해 주면 훨씬 좋은 결과물이 나옵니다." },
+                                { text: "각자 시안을 따로 만들어 온 뒤 가장 괜찮은 것 하나만 선택한다.", score: 25, feedback: "[+25점] 초기부터 핵심 컨셉을 함께 맞추면 수정 과정을 크게 줄일 수 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'surprised',
+                            moodText: '상태: 과장 광고 유혹 뿌리치기!',
+                            text: "[Stage 3] 신제품 친환경 세제 홍보 문구를 작성하던 중, '한 방울이면 지구상의 모든 오염이 사라집니다!'라는 자극적인 문구 아이디어가 나왔습니다. 어떻게 할까요?",
+                            choices: [
+                                { text: "과장 광고는 소비자의 신뢰를 무너뜨리므로 즉시 배제하고, 실제 실험으로 검증된 친환경 성분 비율과 세정력을 진정성 있게 전달한다.", score: 40, feedback: "[+40점] 정직한 브랜드 스토리텔링! 소비자들이 '믿고 쓰는 착한 브랜드'로 자발적 추천을 이어갔습니다!" },
+                                { text: "작은 글씨로 '실험 조건에 따라 다를 수 있음'이라는 주석만 달아서 사용한다.", score: 15, feedback: "[+15점] 소비자를 오해하게 만드는 과장 표현은 아예 쓰지 않는 것이 윤리적 마케팅의 기본입니다." },
+                                { text: "무난한 제품 기능 설명 문구로만 단순하게 교체한다.", score: 25, feedback: "[+25점] 안전하지만 검증된 친환경 가치를 매력적인 이야기로 풀어내면 더욱 좋습니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'smiling',
+                            moodText: '상태: 성수동 체험형 팝업스토어 기획',
+                            text: "[Stage 4] Z세대를 겨냥한 오프라인 팝업스토어를 기획합니다! 방문객들이 즐겁게 머물며 자연스럽게 SNS에 공유하게 만들 아이디어는?",
+                            choices: [
+                                { text: "나만의 취향 테스트를 통해 맞춤형 굿즈를 조합해 보는 체험 존과 감각적인 포토 부스를 마련해 재미있는 추억을 선물한다.", score: 40, feedback: "[+40점] 오픈 전부터 대기 줄이 이어지는 핫플레이스 등극! 자발적 후기가 수만 건 쏟아졌습니다!" },
+                                { text: "제품을 정가보다 30% 할인해서 판매하는 특가 매대를 크게 설치한다.", score: 25, feedback: "[+25점] 판매에는 도움이 되지만 브랜드만의 즐거운 경험과 스토리를 곁들이면 팬덤이 생깁니다." },
+                                { text: "전단지와 샘플을 거리에서 행인들에게 최대한 많이 나누어 준다.", score: 15, feedback: "[+15점] 일방적인 배포보다 직접 참여하고 즐길 거리를 만드는 것이 트렌드 마케팅의 핵심입니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'thoughtful',
+                            moodText: '상태: 캠페인 데이터 분석 및 개선',
+                            text: "[Stage 5] 온라인 광고를 시작한 지 일주일째, A안과 B안 중 A안은 클릭 수는 높지만 구매 전환이 낮고, B안은 클릭 수는 적지만 실제 구매율이 높습니다!",
+                            choices: [
+                                { text: "A안의 시선을 끄는 매력적인 오프닝과 B안의 설득력 있는 상세 페이지를 결합한 새로운 C안으로 즉시 최적화 테스트(A/B 테스트)를 진행한다.", score: 40, feedback: "[+40점] 데이터로 읽고 창의력으로 해결하는 그로스 마케터! 광고 효율이 250% 상승했습니다!" },
+                                { text: "구매율이 높은 B안에 예산을 전액 집중해서 운영한다.", score: 25, feedback: "[+25점] 안정적인 선택이지만 A안의 장점까지 흡수하면 훨씬 큰 성과를 낼 수 있습니다." },
+                                { text: "클릭 수가 많은 A안을 계속 유지하며 시간이 지나길 기다린다.", score: 15, feedback: "[+15점] 클릭 이후 고객이 왜 망설이는지 상세 페이지를 개선하는 것이 핵심입니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'surprised',
+                            moodText: '상태: 배송 지연 위기 진심 소통!',
+                            text: "[Stage 6] 예상보다 주문이 폭주해 일부 고객의 배송이 2일 지연될 예정입니다! 불만이 커지기 전에 마케터로서 어떻게 고객과 소통할까요?",
+                            choices: [
+                                { text: "지연 사실을 숨기지 않고 진심 어린 사과 안내 문자와 정확한 출고 일정을 먼저 발송하며, 기다려주신 감사 쿠폰을 함께 챙겨드린다.", score: 40, feedback: "[+40점] 한발 앞선 투명한 소통 덕분에 불만 대신 '오히려 감동받았다'는 칭찬 후기가 올라왔습니다!" },
+                                { text: "고객센터 문의가 들어오는 고객에게만 개별적으로 사과하고 안내한다.", score: 20, feedback: "[+20점] 문의하기 전에 먼저 알려드리는 것이 고객 신뢰를 지키는 지름길입니다." },
+                                { text: "홈페이지 공지사항 게시판 하단에 지연 안내문만 올려둔다.", score: 15, feedback: "[+15점] 직접 알림을 보내드려야 고객이 불안을 느끼지 않습니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 올해의 브랜드 마케터 수상',
+                            text: "[Stage 7] 진정성 있는 캠페인으로 브랜드를 성장시킨 공로로 '올해의 마케터상'을 받았습니다! 박서연 마케터의 소감은?",
+                            choices: [
+                                { text: "'마케팅은 물건을 파는 기술이 아니라, 사람의 마음을 이해하고 진심으로 연결하는 다리라고 생각합니다. 함께해 준 동료들과 고객분들께 감사드립니다!'", score: 40, feedback: "[+40점] 데이터와 감성을 모두 잡은 최고의 브랜드 마케터로 빛났습니다!", isLast: true },
+                                { text: "'함께 밤낮으로 캠페인을 만들어 준 기획·디자인·영상 팀원들에게 영광을 돌립니다.'", score: 25, feedback: "[+25점] 팀워크가 돋보이는 따뜻한 소감이었습니다.", isLast: true },
+                                { text: "'앞으로도 높은 매출과 트렌드를 이끄는 기획을 선보이겠습니다.'", score: 15, feedback: "[+15점] 당찬 포부이지만 고객과의 진심 어린 소통 가치가 함께 담기면 더욱 멋집니다.", isLast: true }
+                            ]
+                        }
+                    ]
+                },
+
+                engineer: {
+                    title: '공학자',
+                    cat: 'science',
+                    tag: '과학·공학·의료',
+                    protagonist: '조우민',
+                    cardDesc: '조우민 공학자의 창의적 문제 해결과 친환경 미래 기술 설계 미션',
+                    intro: {
+                        quote: '"내 이름은 조우민. 혁신적인 공학 기술로 더 강해질 것이다."',
+                        desc: '상상 속 아이디어를 현실의 기계와 시스템으로 구현해 세상을 편리하게 만드는 공학자 조우민! 친환경 에너지 설계부터 재난 구조 로봇 개발까지 7단계 미션을 시작하세요.'
+                    },
+                    stages: [
+                        {
+                            step: 1,
+                            mood: 'thoughtful',
+                            moodText: '상태: 학교 에너지 절감 스마트 시스템',
+                            text: "[Stage 1] 학교 교실의 빈 시간에도 냉난방기와 조명이 켜져 있어 에너지가 낭비되고 있습니다. 공학자로서 어떤 스마트 시스템을 설계할까요?",
+                            choices: [
+                                { text: "인체 감지 센서와 시간표 데이터를 연동해 사람이 없는 교실의 전원을 자동 절전하고, 실내 온도에 맞춰 창문 환기를 제어하는 시스템을 설계한다.", score: 40, feedback: "[+40점] 전력 낭비를 35% 줄이면서도 쾌적한 교실 환경을 만든 혁신적 생활 공학 프로젝트!" },
+                                { text: "교실 문 앞에 '마지막에 나가는 사람이 불 끄기' 알림 LED 표지판을 설치한다.", score: 25, feedback: "[+25점] 좋은 시도지만 센서 기반 자동 제어 기술을 결합하면 훨씬 확실한 효과를 낼 수 있습니다." },
+                                { text: "매일 점심시간과 방과 후에 전체 층의 전원을 일괄 차단하도록 설정한다.", score: 15, feedback: "[+15점] 방과 후 동아리 활동 중인 학생들에게 불편을 줄 수 있어 상황별 스마트 제어가 좋습니다." }
+                            ]
+                        },
+                        {
+                            step: 2,
+                            mood: 'surprised',
+                            moodText: '상태: 시제품 테스트 중 예기치 못한 진동!',
+                            text: "[Stage 2] 야심 차게 조립한 자율주행 배달 로봇 시제품을 테스트하는데, 속도를 높일 때마다 바퀴 축에서 덜덜거리는 진동이 발생합니다! 어떻게 해결할까요?",
+                            choices: [
+                                { text: "무게 중심 위치와 바퀴 축의 정렬 오차를 정밀 측정한 뒤, 충격을 흡수하는 서스펜션 구조를 보완하고 무게 배분을 균형 있게 재설계한다.", score: 40, feedback: "[+40점] 원인 분석부터 구조 개선까지 완벽한 엔지니어링! 유리컵에 물을 싣고도 흔들림 없이 주행에 성공했습니다!" },
+                                { text: "진동이 나지 않는 느린 속도로 최대 속도를 제한해서 운행한다.", score: 20, feedback: "[+20점] 임시방편은 되지만 구조적 원인을 해결해야 제품 경쟁력이 높아집니다." },
+                                { text: "바퀴 나사를 더 꽉 조이고 고무 패드를 덧대어 테스트를 이어간다.", score: 25, feedback: "[+25점] 일부 완화되었지만 무게 중심과 축 정렬까지 함께 맞추면 더욱 완벽합니다." }
+                            ]
+                        },
+                        {
+                            step: 3,
+                            mood: 'smiling',
+                            moodText: '상태: 휠체어 이용자를 위한 경사로 로봇',
+                            text: "[Stage 3] 계단이나 높은 턱 앞에서 이동이 불편한 휠체어 이용자를 돕기 위한 보조 장치를 설계 중입니다. 어떤 가치를 최우선으로 둘까요?",
+                            choices: [
+                                { text: "실제 휠체어 사용자들의 의견을 직접 듣고, 조작 버튼이 직관적이면서 배터리 방전 시에도 안전하게 멈추는 이중 안전 브레이크를 탑재한다.", score: 40, feedback: "[+40점] 사람을 향한 따뜻한 공학 기술! 사용자들의 극찬과 함께 복지 기술 혁신상을 수상했습니다!" },
+                                { text: "가볍고 튼튼한 탄소섬유 소재를 사용해 휴대성을 극대화한다.", score: 25, feedback: "[+25점] 훌륭한 소재 선택이지만 실제 사용자의 조작 편의성과 이중 안전 장치가 가장 중요합니다." },
+                                { text: "빠른 속도로 계단을 오르내릴 수 있는 고출력 모터를 장착한다.", score: 15, feedback: "[+15점] 속도보다 탑승자가 안심할 수 있는 부드러운 승차감과 안전성이 최우선입니다." }
+                            ]
+                        },
+                        {
+                            step: 4,
+                            mood: 'thoughtful',
+                            moodText: '상태: 비용과 성능의 최적 균형 찾기',
+                            text: "[Stage 4] 항공우주연구원 '임태완'과 공동으로 초경량 드론 부품을 설계 중인데, 최고급 티타늄을 쓰면 너무 비싸져 상용화가 어렵습니다. 어떻게 해결할까요?",
+                            choices: [
+                                { text: "하중이 집중되는 핵심 관절 부위만 고강도 합금을 쓰고, 나머지 프레임은 벌집(허니콤) 구조의 강화 폴리머로 설계해 강도와 경제성을 모두 잡는다.", score: 40, feedback: "[+40점] 제한된 자원 속에서 최적의 해답을 찾아내는 엔지니어링의 진수! 양산 프로젝트가 즉시 승인되었습니다!" },
+                                { text: "예산에 맞추기 위해 전체 부품을 일반 플라스틱으로 변경한다.", score: 15, feedback: "[+15점] 비용은 줄었지만 내구성이 떨어져 안전 기준을 충족하기 어렵습니다." },
+                                { text: "제작 단가가 높더라도 최고급 티타늄을 그대로 사용하자고 설득한다.", score: 25, feedback: "[+25점] 성능은 뛰어나지만 부위별 소재 최적화 설계를 적용하면 훨씬 현실적인 해법이 됩니다." }
+                            ]
+                        },
+                        {
+                            step: 5,
+                            mood: 'surprised',
+                            moodText: '상태: 재난 현장 탐색 드론 개발!',
+                            text: "[Stage 5] 산불이나 지진 현장에서 구조대원이 들어가기 위험한 곳을 먼저 살피는 탐색 드론을 개발하고 있습니다. 어떤 기능을 탑재할까요?",
+                            choices: [
+                                { text: "연기 속에서도 체온을 감지하는 열화상 카메라와 GPS 신호가 끊긴 실내에서도 장애물을 피하는 자율 비행 센서를 결합한다.", score: 40, feedback: "[+40점] 구조대원의 안전을 지키고 소중한 생명을 찾는 든든한 기술이 완성되었습니다!" },
+                                { text: "초고화질 4K 카메라와 강력한 LED 조명을 장착해 시야를 확보한다.", score: 25, feedback: "[+25점] 좋은 기능이지만 짙은 연기 속에서는 열화상 감지 센서가 결정적인 역할을 합니다." },
+                                { text: "비행 시간을 늘리기 위해 센서를 최소화하고 대형 배터리만 탑재한다.", score: 15, feedback: "[+15점] 비행 시간만큼이나 장애물 회피와 탐색 센서 기능이 핵심입니다." }
+                            ]
+                        },
+                        {
+                            step: 6,
+                            mood: 'smiling',
+                            moodText: '상태: 수명이 다한 제품의 분해·재활용 설계',
+                            text: "[Stage 6] 가전제품을 설계할 때, 나중에 수명이 다한 뒤 버려질 때의 환경 문제까지 미리 고려하는 '순환 공학' 아이디어를 적용해 봅시다!",
+                            choices: [
+                                { text: "접착제 대신 표준 나사와 끼움 구조로 설계해 고장 난 부품만 쉽게 교체 수리할 수 있고, 폐기 시 소재별로 10초 만에 분리배출되게 만든다.", score: 40, feedback: "[+40점] 수리할 권리와 자원 순환을 동시에 실현한 미래형 친환경 공학 설계!" },
+                                { text: "제품 겉면에 재활용 마크와 분리배출 안내 문구를 크게 인쇄한다.", score: 25, feedback: "[+25점] 안내도 중요하지만 애초에 분해하기 쉬운 구조로 설계하는 것이 공학자의 역할입니다." },
+                                { text: "튼튼하게 일체형으로 밀봉 제작해 고장이 잘 나지 않게 만든다.", score: 15, feedback: "[+15점] 일체형 구조는 작은 부품 하나가 고장 나도 전체를 버려야 하는 단점이 있습니다." }
+                            ]
+                        },
+                        {
+                            step: 7,
+                            mood: 'determined',
+                            moodText: 'FINAL: 대한민국 공학혁신대상 수상',
+                            text: "[Stage 7] 사람을 배려하는 따뜻한 기술 개발로 '공학혁신대상'을 수상했습니다! 조우민 공학자가 전하는 마지막 소감은?",
+                            choices: [
+                                { text: "'공학은 차가운 기계가 아니라 사람을 향한 따뜻한 상상력이라고 믿습니다. 모두가 더 안전하고 행복하게 살아가는 내일을 설계하겠습니다!'", score: 40, feedback: "[+40점] 창의적인 기술과 따뜻한 인간미를 겸비한 최고의 공학자로 빛났습니다!", isLast: true },
+                                { text: "'함께 밤새 시제품을 조립하고 실험해 준 동료 엔지니어들에게 감사드립니다.'", score: 25, feedback: "[+25점] 동료애가 느껴지는 든든한 수상 소감이었습니다.", isLast: true },
+                                { text: "'앞으로도 더욱 정밀하고 효율적인 시스템을 개발하는 데 힘쓰겠습니다.'", score: 15, feedback: "[+15점] 성실한 다짐이지만 기술을 통해 만들고 싶은 세상의 모습이 담기면 더욱 감동적입니다.", isLast: true }
                             ]
                         }
                     ]
                 }
             };
 
-            const jobTitles = {
-                'police': '경찰관',
-                'elem_teacher': '초등학교 선생님',
-                'dentist': '치과의사',
-                'judge': '판사',
-                'prosecutor': '검사',
-                'semicon': '반도체 연구원',
-                'nasa': 'NASA 연구원',
-                'doctor': '의사',
-                'nurse': '간호사',
-                'pharma': '제약회사 연구원',
-                'lawyer': '변호사',
-                'banker': '은행원',
-                'math': '수학 강사',
-                'therapist': '물리치료사',
-                'composer': '작곡가'
-            };
+            // ==========================================
+            // 3. 로비 카드 동적 생성 & 카테고리 필터링
+            // ==========================================
+            const jobGrid = document.getElementById('job-grid');
 
-            for (const key in jobTitles) {
-                if (!scenariosData[key]) {
-                    scenariosData[key] = {
-                        title: jobTitles[key],
-                        stages: [
-                            {
-                                step: 1,
-                                text: "[Stage 1] 현장 실무 업무 중 첫 번째 돌발 상황이 발생했습니다. 예상치 못한 변수가 생겼을 때 가장 올바른 대처 방법은 무엇일까요?",
-                                choices: [
-                                    { text: "1. 매뉴얼을 철저히 준수하며 원칙적인 해결책을 우선 적용한다.", score: 30, feedback: "[선택 결과: +30점] 안정적이고 원칙에 충실한 대처였습니다." },
-                                    { text: "2. 현장 상황의 유연성을 살려 신속하게 창의적 해결책을 도모한다.", score: 40, feedback: "[선택 결과: +40점] 탁월한 센스로 문제를 매끄럽게 해결했습니다!" },
-                                    { text: "3. 주변 동료에게 전적으로 결정을 위임하고 지시를 기다린다.", score: 15, feedback: "[선택 결과: +15점] 주도성이 다소 아쉬운 선택입니다." }
-                                ]
-                            },
-                            {
-                                step: 2,
-                                text: "[Stage 2] 업무 진행 중 이해관계가 엇갈리는 갈등 상황이 발생했습니다. 어떻게 조율하시겠습니까?",
-                                choices: [
-                                    { text: "1. 양측의 입장을 공정하게 경청하고 절충안을 도출한다.", score: 40, feedback: "[선택 결과: +40점] 균형 잡힌 시각으로 갈등을 원만히 해결했습니다." },
-                                    { text: "2. 규정과 법적 기준을 엄격하게 적용하여 단호하게 처리한다.", score: 25, feedback: "[선택 결과: +25점] 원칙은 지켰으나 유연성이 다소 부족했습니다." },
-                                    { text: "3. 갈등 상황을 잠시 보류하고 다른 업무를 먼저 처리한다.", score: 10, feedback: "[선택 결과: +10점] 문제가 더욱 커질 위험이 있습니다." }
-                                ]
-                            },
-                            {
-                                step: 3,
-                                text: "[Stage 3] 최종 프로젝트 마감을 앞두고 돌발 오류가 발견되었습니다. 마지막 결정을 내려주세요.",
-                                choices: [
-                                    { text: "1. 원인을 철저히 분석하고 투명하게 공유한 뒤 안전하게 개선한다.", score: 40, feedback: "[선택 결과: +40점] 전문가로서 훌륭한 마무리입니다!", isLast: true },
-                                    { text: "2. 일정을 맞추기 위해 핵심 기능 위주로 빠르게 마감한다.", score: 20, feedback: "[선택 결과: +20점] 마감은 지켰으나 완성도에 아쉬움이 남습니다.", isLast: true },
-                                    { text: "3. 일정을 연기하고 처음부터 다시 검토한다.", score: 15, feedback: "[선택 결과: +15점] 리스크는 줄였으나 효율성이 떨어집니다.", isLast: true }
-                                ]
-                            }
-                        ]
-                    };
-                }
-            }
+            Object.keys(scenariosData).forEach(key => {
+                const item = scenariosData[key];
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                card.setAttribute('data-job', key);
+                card.setAttribute('data-cat', item.cat);
 
+                card.innerHTML = `
+                    <div class="job-card-header">
+                        <h3>${item.title}</h3>
+                        <span class="job-tag">${item.tag}</span>
+                    </div>
+                    <span class="protagonist-label">주인공: ${item.protagonist}</span>
+                    <p>${item.cardDesc}</p>
+                    <span style="font-size:0.8rem; color:#38bdf8; font-weight:700; margin-top:auto;">▶ 시뮬레이션 시작 (${item.stages.length}단계)</span>
+                `;
+                card.addEventListener('click', () => handleSelectCareer(key));
+                jobGrid.appendChild(card);
+            });
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const cat = btn.getAttribute('data-cat');
+                    document.querySelectorAll('.job-card').forEach(card => {
+                        card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+                    });
+                });
+            });
+
+            // ==========================================
+            // 4. 시뮬레이션 상태 관리 & 선택지 무작위 셔플
+            // ==========================================
             let currentCareerKey = '';
             let currentStepIndex = 0;
             let totalScore = 0;
@@ -383,70 +1675,67 @@
                 if (target) target.classList.add('active');
             };
 
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    const cat = btn.getAttribute('data-cat');
-                    document.querySelectorAll('.job-card').forEach(card => {
-                        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
-                            card.style.display = 'flex';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                });
-            });
+            const shuffleArray = (arr) => {
+                const copy = [...arr];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            };
 
-            const startSimulation = (careerKey) => {
+            const handleSelectCareer = (careerKey) => {
                 currentCareerKey = careerKey;
                 currentStepIndex = 0;
                 totalScore = 0;
+                const data = scenariosData[careerKey];
 
-                const data = scenariosData[careerKey] || scenariosData['history'];
+                document.getElementById('intro-role-badge').innerText = `${data.title} · ${data.protagonist}`;
+                document.getElementById('intro-svg').innerHTML = renderCharacterSVG(careerKey, 'determined');
+                document.getElementById('intro-quote').innerText = data.intro.quote;
+                document.getElementById('intro-desc').innerText = data.intro.desc;
+                switchView('intro-screen');
+            };
+
+            const startStages = () => {
+                const data = scenariosData[currentCareerKey];
                 document.getElementById('sim-title').innerText = data.title;
+                document.getElementById('sim-protagonist').innerText = `(${data.protagonist})`;
                 switchView('sim-screen');
                 loadStage();
             };
 
-            document.querySelectorAll('.job-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const job = card.getAttribute('data-job');
-                    if (job) {
-                        startSimulation(job);
-                    }
-                });
-            });
-
             const loadStage = () => {
-                const data = scenariosData[currentCareerKey].stages[currentStepIndex];
-                document.getElementById('step-badge').innerText = `Stage ${data.step} / 3`;
+                const career = scenariosData[currentCareerKey];
+                const totalSteps = career.stages.length;
+                const data = career.stages[currentStepIndex];
+
+                document.getElementById('step-badge').innerText = `Stage ${data.step} / ${totalSteps}`;
                 document.getElementById('scenario-text').innerText = data.text;
-                
-                // 점수는 고르기 전에는 숨김
+
+                document.getElementById('mood-pill').innerText = data.moodText || '상태: 현장 대응';
+                document.getElementById('stage-svg-container').innerHTML = renderCharacterSVG(currentCareerKey, data.mood || 'smiling');
+
                 const scoreDisplay = document.getElementById('score-display');
                 scoreDisplay.style.display = 'none';
                 scoreDisplay.innerText = `점수: ${totalScore}점`;
 
-                // 스테이지별 맞춤형 고화질 이미지 동적 렌더링
-                const imgEl = document.getElementById('scenario-img');
-                const careerImgs = stageImages[currentCareerKey] || defaultImages;
-                imgEl.src = careerImgs[currentStepIndex] || defaultImages[0];
-
                 const feedbackToast = document.getElementById('feedback-toast');
                 feedbackToast.style.display = 'none';
                 feedbackToast.innerHTML = '';
-                
+
                 const nextBtn = document.getElementById('next-btn');
                 nextBtn.style.display = 'none';
 
                 const container = document.getElementById('choices-container');
                 container.innerHTML = '';
 
-                data.choices.forEach(choice => {
+                const shuffledChoices = shuffleArray(data.choices);
+
+                shuffledChoices.forEach((choice, idx) => {
                     const btn = document.createElement('button');
                     btn.className = 'choice-btn';
-                    btn.innerText = choice.text; // 선택 전에는 점수나 좋고 나쁨을 알 수 없도록 텍스트만 노출
+                    btn.innerText = `${idx + 1}. ${choice.text}`;
                     btn.addEventListener('click', () => handleChoice(choice, btn));
                     container.appendChild(btn);
                 });
@@ -454,8 +1743,7 @@
 
             const handleChoice = (choice, selectedBtn) => {
                 totalScore += choice.score;
-                
-                // 선택 후에만 점수 표시
+
                 const scoreDisplay = document.getElementById('score-display');
                 scoreDisplay.innerText = `점수: ${totalScore}점`;
                 scoreDisplay.style.display = 'inline-block';
@@ -464,61 +1752,85 @@
                     b.disabled = true;
                     if (b === selectedBtn) {
                         b.style.borderColor = '#38bdf8';
-                        b.style.background = '#1e293b';
+                        b.style.background = '#253349';
+                        b.style.opacity = '1';
                     }
                 });
 
                 const feedbackToast = document.getElementById('feedback-toast');
-                feedbackToast.innerHTML = `<strong>[선택 결과 및 피드백]</strong><br>${choice.feedback}`;
+                feedbackToast.innerHTML = `<strong style="color:#38bdf8;">[선택 결과 및 현장 피드백]</strong><br>${choice.feedback}`;
                 feedbackToast.style.display = 'block';
 
                 const nextBtn = document.getElementById('next-btn');
                 nextBtn.style.display = 'inline-block';
-                
+
                 const newNextBtn = nextBtn.cloneNode(true);
                 nextBtn.parentNode.replaceChild(newNextBtn, nextBtn);
 
-                if (choice.isLast) {
-                    newNextBtn.innerText = "결과 리포트 보기";
+                if (choice.isLast || currentStepIndex === scenariosData[currentCareerKey].stages.length - 1) {
+                    newNextBtn.innerText = "🎉 결과 리포트 보기";
                     newNextBtn.addEventListener('click', showReport);
                 } else {
-                    newNextBtn.innerText = "다음 단계로";
-                    newNextBtn.addEventListener('click', proceedNext);
+                    newNextBtn.innerText = "다음 단계로 ▶";
+                    newNextBtn.addEventListener('click', () => {
+                        currentStepIndex++;
+                        loadStage();
+                    });
                 }
-            };
-
-            const proceedNext = () => {
-                currentStepIndex++;
-                loadStage();
             };
 
             const showReport = () => {
                 switchView('report-screen');
+                const career = scenariosData[currentCareerKey];
+                const maxScore = career.stages.length * 40;
+                const ratio = totalScore / maxScore;
 
-                let evalText = "실무 현장의 변수를 유연하게 대처하며 뛰어난 역량을 발휘함.";
-                if (totalScore >= 110) {
-                    evalText = "최상위 수준의 전문적 통찰력과 상황 판단력을 완벽히 갖춤.";
+                let rankTitle = "성실한 미래 인재";
+                let evalText = "현장의 다양한 상황 속에서 원칙과 유연한 사고를 발휘하며 안정적인 문제 해결 역량을 보여주었습니다.";
+                if (ratio >= 0.88) {
+                    rankTitle = "최고의 마스터 전문가";
+                    evalText = "최상위 수준의 통찰력, 공감적 소통 능력, 창의적 위기 대처 역량을 완벽히 보여주었습니다.";
+                } else if (ratio >= 0.7) {
+                    rankTitle = "든든한 실무 리더";
+                    evalText = "예측하기 어려운 상황에서도 침착하게 핵심을 파악하고 상대를 배려하는 균형 잡힌 의사결정 역량을 갖추었습니다.";
                 }
 
-                let summaryText = `해당 직무 체험 시뮬레이션 과정에서 직면한 고난도 현장 상황마다 구조적 원인을 분석하고 윤리적·실무적 책임을 균형 있게 고려하여 주도적으로 해결책을 도출하는 뛰어난 문제해결 역량을 입증함.`;
+                let summaryText = `${career.title}(${career.protagonist}) 진로 체험 과정에서 마주한 ${career.stages.length}단계의 현장 상황마다 핵심 원인을 차분히 분석하고 상대방의 입장을 존중하는 공감적 소통을 바탕으로 합리적인 해결책을 이끌어냈습니다. 직업 윤리의식과 창의적 문제해결력, 따뜻한 책임감을 고루 발휘하며 해당 분야에 대한 뛰어난 적성을 보여주었습니다.`;
+
                 if (currentCareerKey === 'history') {
-                    summaryText = `역사 교사 직무 시뮬레이션 과정에서 수업 중 발생하는 다양한 교실 내 돌발 상황(학생의 과도한 발화, 학업적 도전, 수업 집중 저해 등)을 권위나 처벌이 아닌 대화와 창의적 참여형 수업 설계로 유연하게 해결함. 학생 개개인의 특성을 존중하면서도 교실 전체의 학습 주도권을 흔들림 없이 유지하는 뛰어난 교직 소양과 생활지도 역량을 보여줌.`;
+                    summaryText = `역사 선생님(박종석) 진로 체험 과정에서 교실 속 9단계의 유쾌한 돌발 상황(질문 포스트잇 토론 전환, 학급 전체 사료 추리 퀴즈, 모둠 활동 리더십 부여, 발성 실수 순발력 수습, 지각 및 독서 지도, 키 재기 대결과 학생 감정 공감 케어 등)을 유머와 따뜻한 소통, 참여형 수업 설계로 지혜롭게 해결했습니다. 학생 개개인의 자존감을 존중하면서도 학급 전체의 즐거움과 학습 집중도를 함께 이끌어내는 뛰어난 교직 적성과 교육 리더십을 보여주었습니다.`;
                 }
 
-                document.getElementById('report-content').innerText = 
-                    `[진로 체험 최종 리포트]\n` +
-                    `- 직업명: ${scenariosData[currentCareerKey].title}\n` +
-                    `- 총 획득 점수: ${totalScore}점 / 120점 만점\n` +
+                document.getElementById('copy-msg').style.display = 'none';
+                document.getElementById('report-content').innerText =
+                    `[OUR FUTURE 진로 체험 완료 리포트]\n` +
+                    `- 체험 직업: ${career.title} (주인공: ${career.protagonist})\n` +
+                    `- 획득 등급: ${rankTitle}\n` +
+                    `- 총 획득 점수: ${totalScore}점 / ${maxScore}점 만점\n` +
                     `- 종합 평가: ${evalText}\n\n` +
-                    `- 세특 활용 추천 문구:\n${summaryText}`;
+                    `- 종합 활동 피드백:\n${summaryText}`;
             };
 
-            document.getElementById('exit-sim-btn').addEventListener('click', () => {
-                switchView('lobby-screen');
-            });
+            document.getElementById('intro-back-btn').addEventListener('click', () => switchView('lobby-screen'));
+            document.getElementById('intro-start-btn').addEventListener('click', startStages);
+            document.getElementById('exit-sim-btn').addEventListener('click', () => switchView('lobby-screen'));
+            document.getElementById('exit-report-btn').addEventListener('click', () => switchView('lobby-screen'));
 
-            document.getElementById('exit-report-btn').addEventListener('click', () => {
-                switchView('lobby-screen');
+            document.getElementById('copy-report-btn').addEventListener('click', () => {
+                const text = document.getElementById('report-content').innerText;
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    const msg = document.getElementById('copy-msg');
+                    msg.style.display = 'inline';
+                    setTimeout(() => { msg.style.display = 'none'; }, 2500);
+                } catch (e) {
+                    console.error(e);
+                }
+                document.body.removeChild(textarea);
             });
         });
     </script>
